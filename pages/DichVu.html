@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dịch vụ Chăm sóc & Y tế - DoCa</title>
+    <link rel="stylesheet" href="DichVu.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Manrope:wght@400;500;600;700;800&family=Poppins:wght@700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="navbar" role="banner">
+      <a href="/" class="navbar__logo" aria-label="DoCa – Trang chủ">
+        <img
+          class="navbar__logo-icon"
+          src="icon/Header/Logo.png"
+          alt=""
+          width="48"
+          height="48"
+        />
+        <span class="navbar__logo-text">DoCa</span>
+      </a>
+      <nav class="navbar__nav" aria-label="Chính">
+        <a href="Home.html" class="navbar__link navbar__link--active"
+          >Trang chủ</a
+        >
+        <a href="CuaHangThuCung.html" class="navbar__link">Cửa hàng</a>
+        <a href="DichVu.html" class="navbar__link">Dịch vụ</a>
+        <a href="Event.html" class="navbar__link">Sự kiện</a>
+        <a href="Blog.html" class="navbar__link">Blog</a>
+        <a href="LienHe.html" class="navbar__link">Liên hệ</a>
+      </nav>
+      <div class="navbar__actions">
+        <div class="navbar__search-wrap">
+          <svg
+            class="navbar__search-icon"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <path
+              d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"
+              fill="currentColor"
+            />
+          </svg>
+          <input
+            type="search"
+            class="navbar__search"
+            placeholder="Tìm kiếm"
+            aria-label="Tìm kiếm"
+          />
+        </div>
+        <button type="button" class="navbar__cart" aria-label="Giỏ hàng">
+          <img
+            src="icon/Header/Basket.svg"
+            alt="Giỏ hàng"
+            width="24"
+            height="24"
+            aria-hidden="true"
+          />
+        </button>
+        <button type="button" class="navbar__btn-login">Đăng nhập</button>
+      </div>
+    </header>
+
+    <div class="main-body">
+      <div class="container">
+        <!-- Breadcrumbs -->
+        <div class="breadcrumbs">
+          <span class="breadcrumbs__item">Trang chủ</span>
+          <span class="breadcrumbs__separator">/</span>
+          <span class="breadcrumbs__item breadcrumbs__item--active"
+            >Dịch vụ</span
+          >
+        </div>
+
+        <!-- Page Title -->
+        <div class="page-header">
+          <h1 class="page-title">Dịch vụ Chăm sóc & Y tế</h1>
+          <p class="page-subtitle">
+            Chuyên nghiệp - Tận tâm - Chất lượng hàng đầu giúp thú cưng của bạn
+            luôn khỏe mạnh và xinh đẹp.
+          </p>
+        </div>
+
+        <div class="layout-grid">
+          <!-- Sidebar -->
+          <aside class="sidebar">
+            <!-- Categories -->
+            <div class="sidebar-box">
+              <h3 class="sidebar-title">DANH MỤC DỊCH VỤ</h3>
+              <nav class="sidebar-nav">
+                <a href="#" class="sidebar-link sidebar-link--active">
+                  <span class="sidebar-icon">
+                    <svg viewBox="0 0 20 24" fill="none">
+                      <path
+                        d="M2.5 12.8333V19.5H9.16667V12.8333H2.5ZM2.5 4.5V11.1667H9.16667V4.5H2.5ZM10.8333 12.8333V19.5H17.5V12.8333H10.8333ZM10.8333 4.5V11.1667H17.5V4.5H10.8333ZM4.16667 14.5H7.5V17.8333H4.16667V14.5ZM12.5 14.5H15.8333V17.8333H12.5V14.5ZM12.5 6.16667H15.8333V9.5H12.5V6.16667ZM4.16667 6.16667H7.5V9.5H4.16667V6.16667Z"
+                        fill="currentColor"
+                      />
+                    </svg>
+                  </span>
+                  Tất cả dịch vụ
+                </a>
+                <a href="#" class="sidebar-link">
+                  <span class="sidebar-icon">
+                    <svg viewBox="0 0 20 24" fill="none">
+                      <path
+                        d="M11.25 3.66667C9.75 3.66667 8.47222 4.19444 7.41667 5.25C6.36111 6.30556 5.83333 7.58333 5.83333 9.08333V9.5625C4.63889 9.75695 3.64583 10.316 2.85417 11.2396C2.0625 12.1632 1.66667 13.25 1.66667 14.5V19.5H4.16667V20.3333H5.83333V17H4.16667V17.8333H3.33333V14.5C3.33333 13.5833 3.65972 12.7986 4.3125 12.1458C4.96528 11.4931 5.75 11.1667 6.66667 11.1667C7.58333 11.1667 8.36806 11.4931 9.02083 12.1458C9.67361 12.7986 10 13.5833 10 14.5V17.8333H9.16667V17H7.5V20.3333H9.16667V19.5H11.6667V14.5C11.6667 13.25 11.2708 12.1632 10.4792 11.2396C9.6875 10.316 8.69444 9.75695 7.5 9.5625V9.08333C7.5 8.04167 7.86458 7.15625 8.59375 6.42708C9.32292 5.69792 10.2083 5.33333 11.25 5.33333C12.2917 5.33333 13.1771 5.69792 13.9063 6.42708C14.6354 7.15625 15 8.04167 15 9.08333V10.4792C14.5139 10.6458 14.1146 10.9444 13.8021 11.375C13.4896 11.8056 13.3333 12.2917 13.3333 12.8333C13.3333 13.5278 13.5764 14.1181 14.0625 14.6042C14.5486 15.0903 15.1389 15.3333 15.8333 15.3333C16.5278 15.3333 17.1181 15.0903 17.6042 14.6042C18.0903 14.1181 18.3333 13.5278 18.3333 12.8333C18.3333 12.2917 18.1771 11.8056 17.8646 11.375C17.5521 10.9444 17.1528 10.6458 16.6667 10.4792V9.08333C16.6667 7.58333 16.1389 6.30556 15.0833 5.25C14.0278 4.19444 12.75 3.66667 11.25 3.66667ZM15.8333 12C16.0694 12 16.2674 12.0799 16.4271 12.2396C16.5868 12.3993 16.6667 12.5972 16.6667 12.8333C16.6667 13.0694 16.5868 13.2674 16.4271 13.4271C16.2674 13.5868 16.0694 13.6667 15.8333 13.6667C15.5972 13.6667 15.3993 13.5868 15.2396 13.4271C15.0799 13.2674 15 13.0694 15 12.8333C15 12.5972 15.0799 12.3993 15.2396 12.2396C15.3993 12.0799 15.5972 12 15.8333 12Z"
+                        fill="currentColor"
+                      />
+                    </svg>
+                  </span>
+                  Khám tổng quát
+                </a>
+                <a href="#" class="sidebar-link">
+                  <span class="sidebar-icon">
+                    <svg viewBox="0 0 20 24" fill="none">
+                      <path
+                        d="M6.66667 3.25L5 4.5V7.83333H4.16667C3.70833 7.83333 3.31597 7.99653 2.98958 8.32292C2.66319 8.64931 2.5 9.04167 2.5 9.5V15.75C2.26389 15.75 2.06597 15.8299 1.90625 15.9896C1.74653 16.1493 1.66667 16.3472 1.66667 16.5833C1.66667 16.8194 1.74653 17.0174 1.90625 17.1771C2.06597 17.3368 2.26389 17.4167 2.5 17.4167H5V18.6667H4.58333C4.34722 18.6667 4.14931 18.7465 3.98958 18.9063C3.82986 19.066 3.75 19.2639 3.75 19.5C3.75 19.7361 3.82986 19.934 3.98958 20.0938C4.14931 20.2535 4.34722 20.3333 4.58333 20.3333H7.08333C7.31944 20.3333 7.51736 20.2535 7.67708 20.0938C7.83681 19.934 7.91667 19.7361 7.91667 19.5C7.91667 19.2639 7.83681 19.066 7.67708 18.9063C7.51736 18.7465 7.31944 18.6667 7.08333 18.6667H6.66667V17.4167H9.16667C9.40278 17.4167 9.60069 17.3368 9.76042 17.1771C9.92014 17.0174 10 16.8194 10 16.5833C10 16.3472 9.92014 16.1493 9.76042 15.9896C9.60069 15.8299 9.40278 15.75 9.16667 15.75V9.5C9.16667 9.04167 9.00347 8.64931 8.67708 8.32292C8.35069 7.99653 7.95833 7.83333 7.5 7.83333H6.66667V3.25ZM4.16667 9.5H7.5V10.75H6.04167C5.875 10.75 5.72917 10.8125 5.60417 10.9375C5.47917 11.0625 5.41667 11.2083 5.41667 11.375C5.41667 11.5417 5.47917 11.6875 5.60417 11.8125C5.72917 11.9375 5.875 12 6.04167 12H7.5V13.25H6.04167C5.875 13.25 5.72917 13.3125 5.60417 13.4375C5.47917 13.5625 5.41667 13.7083 5.41667 13.875C5.41667 14.0417 5.47917 14.1875 5.60417 14.3125C5.72917 14.4375 5.875 14.5 6.04167 14.5H7.5V15.75H4.16667V9.5ZM12.5 3.66667C12.0417 3.66667 11.6493 3.82986 11.3229 4.15625C10.9965 4.48264 10.8333 4.875 10.8333 5.33333V10.75C10.8333 11.1528 10.9028 11.4861 11.0417 11.75C11.1806 12.0139 11.3264 12.2431 11.4792 12.4375C11.6319 12.6319 11.7708 12.7882 11.8958 12.9063C12.0208 13.0243 12.0833 13.1389 12.0833 13.25V13.6667C11.8472 13.6667 11.6493 13.7465 11.4896 13.9063C11.3299 14.066 11.25 14.2639 11.25 14.5C11.25 14.7361 11.3299 14.934 11.4896 15.0938C11.6493 15.2535 11.8472 15.3333 12.0833 15.3333H16.25C16.4861 15.3333 16.684 15.2535 16.8438 15.0938C17.0035 14.934 17.0833 14.7361 17.0833 14.5C17.0833 14.2639 17.0035 14.066 16.8438 13.9063C16.684 13.7465 16.4861 13.6667 16.25 13.6667V13.25C16.25 13.1389 16.3194 13.0139 16.4583 12.875C16.5972 12.7361 16.75 12.5694 16.9167 12.375C17.0694 12.1806 17.2049 11.9514 17.3229 11.6875C17.441 11.4236 17.5 11.1111 17.5 10.75V5.33333C17.5 4.875 17.3368 4.48264 17.0104 4.15625C16.684 3.82986 16.2917 3.66667 15.8333 3.66667H12.5ZM12.5 10.3333H15.8333V10.75C15.8333 10.9583 15.7708 11.1389 15.6458 11.2917C15.5208 11.4444 15.3819 11.6111 15.2292 11.7917C15.0764 11.9722 14.9306 12.1736 14.7917 12.3958C14.6528 12.6181 14.5833 12.9028 14.5833 13.25V13.6667H13.75V13.25C13.75 12.9167 13.684 12.6389 13.5521 12.4167C13.4201 12.1944 13.2778 11.9931 13.125 11.8125C12.9722 11.6319 12.8299 11.4618 12.6979 11.3021C12.566 11.1424 12.5 10.9583 12.5 10.75V10.3333ZM12.5 7.83333H15.8333V9.08333H12.5V7.83333ZM12.5 5.33333H15.8333V6.58333H12.5V5.33333Z"
+                        fill="currentColor"
+                      />
+                    </svg>
+                  </span>
+                  Tiêm vaccine
+                </a>
+                <a href="#" class="sidebar-link">
+                  <span class="sidebar-icon">
+                    <svg viewBox="0 0 20 24" fill="none">
+                      <path
+                        d="M15.8333 4.5L10 10.3333L8.04167 8.375C8.15278 8.16667 8.22917 7.94444 8.27083 7.70833C8.3125 7.47222 8.33333 7.23611 8.33333 7C8.33333 6.08333 8.00694 5.29861 7.35417 4.64583C6.70139 3.99306 5.91667 3.66667 5 3.66667C4.08333 3.66667 3.29861 3.99306 2.64583 4.64583C1.99306 5.29861 1.66667 6.08333 1.66667 7C1.66667 7.91667 1.99306 8.70139 2.64583 9.35417C3.29861 10.0069 4.08333 10.3333 5 10.3333C5.23611 10.3333 5.47222 10.3125 5.70833 10.2708C5.94444 10.2292 6.16667 10.1528 6.375 10.0417L8.33333 12L6.375 13.9583C6.16667 13.8472 5.94444 13.7708 5.70833 13.7292C5.47222 13.6875 5.23611 13.6667 5 13.6667C4.08333 13.6667 3.29861 13.9931 2.64583 14.6458C1.99306 15.2986 1.66667 16.0833 1.66667 17C1.66667 17.9167 1.99306 18.7014 2.64583 19.3542C3.29861 20.0069 4.08333 20.3333 5 20.3333C5.91667 20.3333 6.70139 20.0069 7.35417 19.3542C8.00694 18.7014 8.33333 17.9167 8.33333 17C8.33333 16.7639 8.3125 16.5278 8.27083 16.2917C8.22917 16.0556 8.15278 15.8333 8.04167 15.625L18.3333 5.33333V4.5H15.8333ZM12.5 12.8333L10.8333 14.5L15.8333 19.5H18.3333V18.6667L12.5 12.8333ZM5 15.3333C5.45833 15.3333 5.85069 15.4965 6.17708 15.8229C6.50347 16.1493 6.66667 16.5417 6.66667 17C6.66667 17.4583 6.50347 17.8507 6.17708 18.1771C5.85069 18.5035 5.45833 18.6667 5 18.6667C4.54167 18.6667 4.14931 18.5035 3.82292 18.1771C3.49653 17.8507 3.33333 17.4583 3.33333 17C3.33333 16.5417 3.49653 16.1493 3.82292 15.8229C4.14931 15.4965 4.54167 15.3333 5 15.3333ZM10 11.5833C10.1111 11.5833 10.2083 11.625 10.2917 11.7083C10.375 11.7917 10.4167 11.8889 10.4167 12C10.4167 12.1111 10.375 12.2083 10.2917 12.2917C10.2083 12.375 10.1111 12.4167 10 12.4167C9.88889 12.4167 9.79167 12.375 9.70833 12.2917C9.625 12.2083 9.58333 12.1111 9.58333 12C9.58333 11.8889 9.625 11.7917 9.70833 11.7083C9.79167 11.625 9.88889 11.5833 10 11.5833ZM5 5.33333C5.45833 5.33333 5.85069 5.49653 6.17708 5.82292C6.50347 6.14931 6.66667 6.54167 6.66667 7C6.66667 7.45833 6.50347 7.85069 6.17708 8.17708C5.85069 8.50347 5.45833 8.66667 5 8.66667C4.54167 8.66667 4.14931 8.50347 3.82292 8.17708C3.49653 7.85069 3.33333 7.45833 3.33333 7C3.33333 6.54167 3.49653 6.14931 3.82292 5.82292C4.14931 5.49653 4.54167 5.33333 5 5.33333Z"
+                        fill="currentColor"
+                      />
+                    </svg>
+                  </span>
+                  Spa & Cắt tỉa
+                </a>
+                <a href="#" class="sidebar-link">
+                  <span class="sidebar-icon">
+                    <svg viewBox="0 0 20 24" fill="none">
+                      <path
+                        d="M3.75 11.8958C3.16667 11.8958 2.67361 12.0972 2.27083 12.5C1.86806 12.9028 1.66667 13.3958 1.66667 13.9792C1.66667 14.5625 1.86806 15.0556 2.27083 15.4583C2.67361 15.8611 3.16667 16.0625 3.75 16.0625C4.33333 16.0625 4.82639 15.8611 5.22917 15.4583C5.63194 15.0556 5.83333 14.5625 5.83333 13.9792C5.83333 13.3958 5.63194 12.9028 5.22917 12.5C4.82639 12.0972 4.33333 11.8958 3.75 11.8958ZM7.5 15.2292C6.91667 15.2292 6.42361 15.4306 6.02083 15.8333C5.61806 16.2361 5.41667 16.7292 5.41667 17.3125C5.41667 17.8958 5.61806 18.3889 6.02083 18.7917C6.42361 19.1944 6.91667 19.3958 7.5 19.3958C8.08333 19.3958 8.57639 19.1944 8.97917 18.7917C9.38195 18.3889 9.58333 17.8958 9.58333 17.3125C9.58333 16.7292 9.38195 16.2361 8.97917 15.8333C8.57639 15.4306 8.08333 15.2292 7.5 15.2292ZM12.5 15.2292C11.9167 15.2292 11.4236 15.4306 11.0208 15.8333C10.6181 16.2361 10.4167 16.7292 10.4167 17.3125C10.4167 17.8958 10.6181 18.3889 11.0208 18.7917C11.4236 19.1944 11.9167 19.3958 12.5 19.3958C13.0833 19.3958 13.5764 19.1944 13.9792 18.7917C14.3819 18.3889 14.5833 17.8958 14.5833 17.3125C14.5833 16.7292 14.3819 16.2361 13.9792 15.8333C13.5764 15.4306 13.0833 15.2292 12.5 15.2292ZM16.25 11.8958C15.6667 11.8958 15.1736 12.0972 14.7708 12.5C14.3681 12.9028 14.1667 13.3958 14.1667 13.9792C14.1667 14.5625 14.3681 15.0556 14.7708 15.4583C15.1736 15.8611 15.6667 16.0625 16.25 16.0625C16.8333 16.0625 17.3264 15.8611 17.7292 15.4583C18.1319 15.0556 18.3333 14.5625 18.3333 13.9792C18.3333 13.3958 18.1319 12.9028 17.7292 12.5C17.3264 12.0972 16.8333 11.8958 16.25 11.8958ZM5.54167 3.5625C4.91667 3.5625 4.39236 3.80208 3.96875 4.28125C3.54514 4.76042 3.33333 5.32639 3.33333 5.97917C3.33333 6.70139 3.57986 7.33333 4.07292 7.875C4.56597 8.41667 5.05556 8.95139 5.54167 9.47917C5.94444 9.90972 6.29167 10.3785 6.58333 10.8854C6.875 11.3924 7.22222 11.8681 7.625 12.3125C7.93056 12.6736 8.28472 12.9722 8.6875 13.2083C9.09028 13.4444 9.52778 13.5625 10 13.5625C10.4722 13.5625 10.9097 13.4514 11.3125 13.2292C11.7153 13.0069 12.0694 12.7153 12.375 12.3542C12.7639 11.9097 13.1076 11.4306 13.4063 10.9167C13.7049 10.4028 14.0556 9.92361 14.4583 9.47917C14.9444 8.95139 15.434 8.41667 15.9271 7.875C16.4201 7.33333 16.6667 6.70139 16.6667 5.97917C16.6667 5.32639 16.4549 4.76042 16.0313 4.28125C15.6076 3.80208 15.0833 3.5625 14.4583 3.5625C13.7083 3.5625 12.9653 3.625 12.2292 3.75C11.4931 3.875 10.75 3.9375 10 3.9375C9.25 3.9375 8.50694 3.875 7.77083 3.75C7.03472 3.625 6.29167 3.5625 5.54167 3.5625Z"
+                        fill="currentColor"
+                      />
+                    </svg>
+                  </span>
+                  Khách sạn thú cưng
+                </a>
+                <a href="#" class="sidebar-link">
+                  <span class="sidebar-icon">
+                    <svg viewBox="0 0 20 24" fill="none">
+                      <path
+                        d="M4.16667 4.5V6.16667H8.33333V7.83333C7.18056 7.83333 6.19792 8.23958 5.38542 9.05208C4.57292 9.86458 4.16667 10.8472 4.16667 12C4.16667 12.8472 4.39931 13.6181 4.86458 14.3125C5.32986 15.0069 5.95833 15.5139 6.75 15.8333C6.86111 16.3056 7.10764 16.6875 7.48958 16.9792C7.87153 17.2708 8.30556 17.4167 8.79167 17.4167L8.33333 18.7083L9.125 19L8.83333 19.75L10.4167 20.3333L10.6667 19.5417L11.4583 19.8333L13.75 13.5833L12.9583 13.2917L13.25 12.5L11.6667 11.9167L11.4167 12.7083L10.625 12.4167L10.125 13.7917C9.91667 13.5972 9.67708 13.4514 9.40625 13.3542C9.13542 13.2569 8.86111 13.2222 8.58333 13.25C8.27778 13.2778 7.99306 13.3715 7.72917 13.5313C7.46528 13.691 7.23611 13.8889 7.04167 14.125C6.66667 13.9028 6.37153 13.6042 6.15625 13.2292C5.94097 12.8542 5.83333 12.4444 5.83333 12C5.83333 11.3056 6.07639 10.7153 6.5625 10.2292C7.04861 9.74306 7.63889 9.5 8.33333 9.5H15V7.83333H10.8333V6.16667H15.8333V4.5H4.16667ZM11.375 14.0417L12.125 14.3333L10.7083 18.25L9.91667 17.9583L11.375 14.0417ZM8.75 14.5C8.98611 14.5 9.18403 14.5799 9.34375 14.7396C9.50347 14.8993 9.58333 15.0972 9.58333 15.3333C9.58333 15.5694 9.50347 15.7674 9.34375 15.9271C9.18403 16.0868 8.98611 16.1667 8.75 16.1667C8.51389 16.1667 8.31597 16.0868 8.15625 15.9271C7.99653 15.7674 7.91667 15.5694 7.91667 15.3333C7.91667 15.0972 7.99653 14.8993 8.15625 14.7396C8.31597 14.5799 8.51389 14.5 8.75 14.5Z"
+                        fill="currentColor"
+                      />
+                    </svg>
+                  </span>
+                  Xét nghiệm
+                </a>
+              </nav>
+            </div>
+
+            <!-- Support Box -->
+            <div class="support-box">
+              <h4 class="support-title">Cần hỗ trợ?</h4>
+              <p class="support-text">
+                Liên hệ với bác sĩ thú y ngay để được tư vấn miễn phí.
+              </p>
+              <a href="tel:19001234" class="support-btn">
+                <svg class="phone-icon" viewBox="0 0 18 22" fill="none">
+                  <path
+                    d="M14.9625 4.25C13.4 4.25 11.8563 4.59062 10.3313 5.27187C8.80625 5.95312 7.41875 6.91875 6.16875 8.16875C4.91875 9.41875 3.95312 10.8062 3.27187 12.3312C2.59062 13.8562 2.25 15.4 2.25 16.9625C2.25 17.1875 2.325 17.375 2.475 17.525C2.625 17.675 2.8125 17.75 3.0375 17.75H6.075C6.25 17.75 6.40625 17.6906 6.54375 17.5719C6.68125 17.4531 6.7625 17.3125 6.7875 17.15L7.275 14.525C7.3 14.325 7.29375 14.1562 7.25625 14.0187C7.21875 13.8812 7.15 13.7625 7.05 13.6625L5.23125 11.825C5.48125 11.3625 5.77812 10.9156 6.12187 10.4844C6.46562 10.0531 6.84375 9.6375 7.25625 9.2375C7.64375 8.85 8.05 8.49062 8.475 8.15937C8.9 7.82812 9.35 7.525 9.825 7.25L11.5875 9.0125C11.7 9.125 11.8469 9.20937 12.0281 9.26562C12.2094 9.32187 12.3875 9.3375 12.5625 9.3125L15.15 8.7875C15.325 8.7375 15.4688 8.64687 15.5813 8.51562C15.6938 8.38437 15.75 8.2375 15.75 8.075V5.0375C15.75 4.8125 15.675 4.625 15.525 4.475C15.375 4.325 15.1875 4.25 14.9625 4.25ZM4.51875 13.25L5.75625 14.4875L5.4375 16.25H3.76875C3.83125 15.7375 3.91875 15.2312 4.03125 14.7312C4.14375 14.2312 4.30625 13.7375 4.51875 13.25ZM11.2313 6.5375C11.7188 6.325 12.2156 6.15625 12.7219 6.03125C13.2281 5.90625 13.7375 5.825 14.25 5.7875V7.4375L12.4875 7.79375L11.2313 6.5375Z"
+                    fill="white"
+                  />
+                </svg>
+                1900 1234
+              </a>
+            </div>
+          </aside>
+
+          <!-- Main Content -->
+          <div class="content-area">
+            <!-- Filters -->
+            <div class="filters-bar">
+              <div class="filter-buttons">
+                <button class="filter-btn">
+                  Phổ biến nhất
+                  <svg width="12" height="12" viewBox="0 0 18 22" fill="none">
+                    <path
+                      d="M9 8.46875L4.5 12.9688L5.55 14.0188L9 10.5688L12.45 14.0188L13.5 12.9688L9 8.46875Z"
+                      fill="#4C869A"
+                    />
+                  </svg>
+                </button>
+                <button class="filter-btn">
+                  Mức giá
+                  <svg width="12" height="12" viewBox="0 0 18 22" fill="none">
+                    <path
+                      d="M9 8.46875L4.5 12.9688L5.55 14.0188L9 10.5688L12.45 14.0188L13.5 12.9688L9 8.46875Z"
+                      fill="#4C869A"
+                    />
+                  </svg>
+                </button>
+                <button class="filter-btn">
+                  Đánh giá tốt nhất
+                  <svg width="12" height="12" viewBox="0 0 18 22" fill="none">
+                    <path
+                      d="M9 8.46875L4.5 12.9688L5.55 14.0188L9 10.5688L12.45 14.0188L13.5 12.9688L9 8.46875Z"
+                      fill="#4C869A"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <span class="result-count">Hiển thị 12 dịch vụ</span>
+            </div>
+
+            <!-- Services Grid -->
+            <div class="services-grid">
+              <!-- Card 1 -->
+              <div class="service-card">
+                <div class="service-img-wrapper">
+                  <img
+                    src="https://images.unsplash.com/photo-1625321171045-1fea4ac688e9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx2ZXRlcmluYXJpYW4lMjBjaGVja2luZyUyMGRvZ3xlbnwxfHx8fDE3Njk1NzAzODJ8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
+                    alt="Khám tổng quát"
+                    class="service-img"
+                  />
+                </div>
+                <div class="service-content">
+                  <div class="service-rating">
+                    <span class="stars">★★★★★</span>
+                    <span class="rating-count">(120 đánh giá)</span>
+                  </div>
+                  <h3 class="service-title">Khám tổng quát & Tư vấn</h3>
+                  <p class="service-desc">
+                    Kiểm tra sức khỏe định kỳ, tư vấn dinh dưỡng và phòng bệnh
+                    cơ bản cho ch...
+                  </p>
+                  <div class="service-meta">
+                    <div class="meta-item">
+                      <svg
+                        class="meta-icon"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <circle cx="12" cy="12" r="10" stroke-width="2" />
+                        <path d="M12 6v6l4 2" stroke-width="2" />
+                      </svg>
+                      30-45 phút
+                    </div>
+                    <div class="meta-item meta-price">
+                      <svg
+                        class="meta-icon"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path
+                          d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"
+                          stroke-width="2"
+                        />
+                      </svg>
+                      150.000đ - 300.000đ
+                    </div>
+                  </div>
+                  <button class="btn btn--primary btn--full">
+                    Đặt lịch ngay
+                  </button>
+                </div>
+              </div>
+
+              <!-- Card 2 -->
+              <div class="service-card">
+                <div class="service-img-wrapper">
+                  <img
+                    src="https://images.unsplash.com/photo-1761203429504-56ece2d6eeb6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxkb2clMjB2YWNjaW5hdGlvbnxlbnwxfHx8fDE3Njk2NjAwNDl8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
+                    alt="Tiêm Vaccine"
+                    class="service-img"
+                  />
+                </div>
+                <div class="service-content">
+                  <div class="service-rating">
+                    <span class="stars">★★★★★</span>
+                    <span class="rating-count">(85 đánh giá)</span>
+                  </div>
+                  <h3 class="service-title">Tiêm Vaccine trọn gói</h3>
+                  <p class="service-desc">
+                    Gói tiêm phòng 5 bệnh/7 bệnh chuẩn quốc tế, kèm sổ theo dõi
+                    sức khỏe...
+                  </p>
+                  <div class="service-meta">
+                    <div class="meta-item">
+                      <svg
+                        class="meta-icon"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <circle cx="12" cy="12" r="10" stroke-width="2" />
+                        <path d="M12 6v6l4 2" stroke-width="2" />
+                      </svg>
+                      15-20 phút
+                    </div>
+                    <div class="meta-item meta-price">
+                      <svg
+                        class="meta-icon"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path
+                          d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"
+                          stroke-width="2"
+                        />
+                      </svg>
+                      250.000đ - 850.000đ
+                    </div>
+                  </div>
+                  <button class="btn btn--primary btn--full">
+                    Đặt lịch ngay
+                  </button>
+                </div>
+              </div>
+
+              <!-- Card 3 -->
+              <div class="service-card">
+                <div class="service-img-wrapper">
+                  <img
+                    src="https://images.unsplash.com/photo-1730403257848-a38a393f1b60?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxkb2clMjBiZWluZyUyMGdyb29tZWR8ZW58MXx8fHwxNzY5NjYwMzcwfDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
+                    alt="Spa & Cắt tỉa"
+                    class="service-img"
+                  />
+                </div>
+                <div class="service-content">
+                  <div class="service-rating">
+                    <span class="stars">★★★★★</span>
+                    <span class="rating-count">(210 đánh giá)</span>
+                  </div>
+                  <h3 class="service-title">Spa & Cắt tỉa thẩm mỹ</h3>
+                  <p class="service-desc">
+                    Combo tắm, sấy, vệ sinh tai, cắt móng và tạo kiểu chuyên
+                    nghiệp từ thợ làn...
+                  </p>
+                  <div class="service-meta">
+                    <div class="meta-item">
+                      <svg
+                        class="meta-icon"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <circle cx="12" cy="12" r="10" stroke-width="2" />
+                        <path d="M12 6v6l4 2" stroke-width="2" />
+                      </svg>
+                      60-120 phút
+                    </div>
+                    <div class="meta-item meta-price">
+                      <svg
+                        class="meta-icon"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path
+                          d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"
+                          stroke-width="2"
+                        />
+                      </svg>
+                      200.000đ - 600.000đ
+                    </div>
+                  </div>
+                  <a href="ChiTietDichVu.html">
+                    <button class="btn btn--primary btn--full">
+                      Đặt lịch ngay
+                    </button>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Card 4 -->
+              <div class="service-card">
+                <div class="service-img-wrapper">
+                  <img
+                    src="https://images.unsplash.com/photo-1694361333553-0aad517bc516?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwZXQlMjBob3RlbCUyMGNhdCUyMGRvZ3xlbnwxfHx8fDE3Njk2NjAzNjJ8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
+                    alt="Khách sạn thú cưng"
+                    class="service-img"
+                  />
+                </div>
+                <div class="service-content">
+                  <div class="service-rating">
+                    <span class="stars">★★★★★</span>
+                    <span class="rating-count">(45 đánh giá)</span>
+                  </div>
+                  <h3 class="service-title">Khách sạn thú cưng</h3>
+                  <p class="service-desc">
+                    Dịch vụ lưu trú cao cấp, phòng điều hòa, chế độ dinh dưỡng
+                    đặc biệt và...
+                  </p>
+                  <div class="service-meta">
+                    <div class="meta-item">
+                      <svg
+                        class="meta-icon"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <circle cx="12" cy="12" r="10" stroke-width="2" />
+                        <path d="M12 6v6l4 2" stroke-width="2" />
+                      </svg>
+                      Theo ngày
+                    </div>
+                    <div class="meta-item meta-price">
+                      <svg
+                        class="meta-icon"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path
+                          d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"
+                          stroke-width="2"
+                        />
+                      </svg>
+                      150.000đ / ngày
+                    </div>
+                  </div>
+                  <button class="btn btn--primary btn--full">
+                    Đặt lịch ngay
+                  </button>
+                </div>
+              </div>
+
+              <!-- Card 5 -->
+              <div class="service-card">
+                <div class="service-img-wrapper">
+                  <img
+                    src="https://images.unsplash.com/photo-1682663947127-ac9d59d7f312?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx2ZXRlcmluYXJ5JTIwbGFib3JhdG9yeSUyMG1pY3Jvc2NvcGV8ZW58MXx8fHwxNzY5NjYwMjc5fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
+                    alt="Xét nghiệm"
+                    class="service-img"
+                  />
+                </div>
+                <div class="service-content">
+                  <div class="service-rating">
+                    <span class="stars">★★★★★</span>
+                    <span class="rating-count">(32 đánh giá)</span>
+                  </div>
+                  <h3 class="service-title">Xét nghiệm & Chẩn đoán</h3>
+                  <p class="service-desc">
+                    Xét nghiệm máu, siêu âm, X-quang với trang thiết bị hiện đại
+                    bậc nhất.
+                  </p>
+                  <div class="service-meta">
+                    <div class="meta-item">
+                      <svg
+                        class="meta-icon"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <circle cx="12" cy="12" r="10" stroke-width="2" />
+                        <path d="M12 6v6l4 2" stroke-width="2" />
+                      </svg>
+                      30-60 phút
+                    </div>
+                    <div class="meta-item meta-price">
+                      <svg
+                        class="meta-icon"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path
+                          d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"
+                          stroke-width="2"
+                        />
+                      </svg>
+                      400.000đ - 1.500.000đ
+                    </div>
+                  </div>
+                  <button class="btn btn--primary btn--full">
+                    Đặt lịch ngay
+                  </button>
+                </div>
+              </div>
+
+              <!-- Card 6 -->
+              <div class="service-card">
+                <div class="service-img-wrapper">
+                  <img
+                    src="https://images.unsplash.com/photo-1694371351705-de61b17774cf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxkb2clMjB0ZWV0aCUyMGNsZWFuaW5nJTIwZGVudGlzdHxlbnwxfHx8fDE3Njk2NjAzNjJ8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
+                    alt="Nha khoa"
+                    class="service-img"
+                  />
+                </div>
+                <div class="service-content">
+                  <div class="service-rating">
+                    <span class="stars">★★★★★</span>
+                    <span class="rating-count">(56 đánh giá)</span>
+                  </div>
+                  <h3 class="service-title">Nha khoa thú cưng</h3>
+                  <p class="service-desc">
+                    Lấy cao răng, điều trị viêm lợi và chăm sóc răng miệng toàn
+                    diện cho vật...
+                  </p>
+                  <div class="service-meta">
+                    <div class="meta-item">
+                      <svg
+                        class="meta-icon"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <circle cx="12" cy="12" r="10" stroke-width="2" />
+                        <path d="M12 6v6l4 2" stroke-width="2" />
+                      </svg>
+                      45-60 phút
+                    </div>
+                    <div class="meta-item meta-price">
+                      <svg
+                        class="meta-icon"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path
+                          d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"
+                          stroke-width="2"
+                        />
+                      </svg>
+                      350.000đ - 700.000đ
+                    </div>
+                  </div>
+                  <button class="btn btn--primary btn--full">
+                    Đặt lịch ngay
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination">
+              <button class="pagination__btn"><</button>
+              <button class="pagination__btn pagination__btn--active">1</button>
+              <button class="pagination__btn">2</button>
+              <button class="pagination__btn">3</button>
+              <button class="pagination__btn">></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+      <div class="footer__main">
+        <div class="footer__brand">
+          <div class="footer__logo-row">
+            <img
+              class="footer__logo-icon"
+              src="images/TrangChu/Logho-white-version 1.png"
+              alt=""
+              width="48"
+              height="48"
+            />
+            <span class="footer__logo-text">DoCa</span>
+          </div>
+          <p class="footer__brand-desc">
+            Chuỗi cửa hàng thú cưng cao cấp hàng đầu Việt Nam. Chúng tôi mang
+            lại sự an tâm tuyệt đối cho chủ nuôi.
+          </p>
+          <div class="social-icons">
+            <a href="#" class="social-icon">
+              <img
+                src="icon/Footer/Icon-14.svg"
+                alt="Facebook"
+                width="20"
+                height="20"
+              />
+            </a>
+            <a href="#" class="social-icon">
+              <img
+                src="icon/Footer/Icon-1.svg"
+                alt="Instagram"
+                width="20"
+                height="20"
+              />
+            </a>
+            <a href="#" class="social-icon">
+              <img
+                src="icon/Footer/Icon-10.svg"
+                alt="Youtube"
+                width="20"
+                height="20"
+              />
+            </a>
+          </div>
+        </div>
+
+        <div class="footer__links-group">
+          <h3 class="footer__links-title">Về chúng tôi</h3>
+          <nav class="footer__links">
+            <a href="GioiThieu.html" class="footer__link"
+              >Giới thiệu cửa hàng</a
+            >
+            <a href="DoiNguBacSi.html" class="footer__link">Đội ngũ bác sĩ</a>
+            <a href="TuyenDung.html" class="footer__link">Tuyển dụng</a>
+            <a href="Blog.html" class="footer__link">Tin tức & Blog</a>
+          </nav>
+        </div>
+        <div class="footer__links-group">
+          <h3 class="footer__links-title">Chính sách</h3>
+          <nav class="footer__links">
+            <a href="ChinhSachBaoHanh.html" class="footer__link"
+              >Chính sách bảo hành</a
+            >
+            <a href="ChinhSachVanChuyen.css" class="footer__link"
+              >Chính sách vận chuyển</a
+            >
+            <a href="ChinhSachDoiTra.html" class="footer__link"
+              >Đổi trả & Hoàn tiền</a
+            >
+            <a href="ChinhSachBaoMat.html" class="footer__link"
+              >Bảo mật thông tin</a
+            >
+          </nav>
+        </div>
+        <div class="footer__links-group">
+          <h3 class="footer__links-title">Liên hệ</h3>
+          <div class="footer__links">
+            <div class="footer__contact-item">
+              <img
+                src="icon/Footer/Icon-4.svg "
+                alt="Địa chỉ"
+                width="16"
+                height="16"
+              />
+              <span class="footer__contact-text"
+                >123 Đường Thú Cưng, Quận 1, TP. Hồ Chí Minh</span
+              >
+            </div>
+            <div class="footer__contact-item">
+              <img
+                src="icon/Footer/Icon.svg"
+                alt="Địa chỉ"
+                width="16"
+                height="16"
+              />
+              <span class="footer__contact-text">1900 8888 (Tư vấn 24/7)</span>
+            </div>
+            <div class="footer__contact-item">
+              <img
+                src="icon/Footer/Icon (1).svg"
+                alt="Địa chỉ"
+                width="16"
+                height="16"
+              />
+              <a
+                href="mailto:contact@petshoppro.vn"
+                class="footer__link footer__contact-text"
+                >contact@petshoppro.vn</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p class="footer__copyright">
+          © 2024 Petshop Pro. All rights reserved. Designed with ❤️ for pets.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

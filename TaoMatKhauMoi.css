@@ -1,0 +1,260 @@
+/* Reset & Base Styles */
+:root {
+  --primary-green: #2e7d32;
+  --primary-orange: #ff9800;
+  --text-dark: #1a1a1a;
+  --text-gray: #666666;
+  --text-placeholder: #e0e0e0;
+  --border-color: #e0e0e0;
+  --bg-page: #f5f7fa;
+  --bg-footer: #363636;
+  --white: #ffffff;
+
+  --font-poppins: "Poppins", sans-serif;
+  --font-inter: "Inter", sans-serif;
+  --font-noto: "Noto Sans", sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-inter);
+  background-color: var(--bg-page);
+  color: var(--text-dark);
+  min-height: 100vh;
+}
+
+/* Layout */
+.page-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Header */
+header {
+  background-color: #ffffff;
+  box-shadow: 0px 4px 10px 0px rgba(0, 0, 0, 0.05);
+  height: 80px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  z-index: 10;
+}
+
+.header-content {
+  width: 100%;
+  max-width: 1440px;
+  padding: 16px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo-container {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.logo-icon {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.logo-text {
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 1.3;
+  color: #2e7d32;
+}
+
+.close-button {
+  width: 48px;
+  height: 48px;
+  border-radius: 24px;
+  background-color: #f5f7fa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: none;
+}
+
+.close-button svg {
+  width: 24px;
+  height: 24px;
+  stroke: #666666;
+}
+/* Main Content */
+.main-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 40px 0;
+}
+
+a {
+  text-decoration: none;
+}
+
+.card {
+  background-color: var(--white);
+  width: 508px;
+  height: 440px;
+  padding: 64px;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  /* Optional shadow if implied by "white on grey" usually has one, but not explicitly in code except 'Global' shadow. 
+       Wait, Frame definition in previous turn had shadow? No, previous frame had shadow. 
+       This code for Frame doesn't explicitly mention shadow class, just bg-white, rounded. 
+       But a card usually has shadow. I'll add a subtle one to lift it. */
+  box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.card-title {
+  font-family: var(--font-poppins);
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 1.3;
+  color: var(--text-dark);
+  text-align: center;
+  margin: 0;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px; /* Gap between inputs and button */
+  width: 100%;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form-label {
+  font-family: var(--font-inter);
+  font-size: 14px;
+  color: var(--text-gray);
+  font-weight: 400;
+}
+
+.input-wrapper {
+  position: relative;
+  width: 100%;
+  height: 48px;
+}
+
+.form-input {
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 10px 40px 10px 16px; /* Right padding for icon */
+  font-family: var(--font-inter);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-dark);
+  outline: none;
+}
+
+.form-input::placeholder {
+  color: var(--text-placeholder);
+  opacity: 1;
+}
+
+.form-input:focus {
+  border-color: var(--primary-orange);
+}
+
+.input-icon {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  pointer-events: none; /* Let clicks pass through to input if needed, or make it interactive with JS later */
+}
+
+.input-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.submit-btn {
+  width: 100%;
+  height: 48px;
+  background-color: var(--primary-orange);
+  color: var(--white);
+  border: none;
+  border-radius: 8px;
+  font-family: var(--font-inter);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  margin-top: 0; /* Removing extra margin if any */
+}
+
+.submit-btn:hover {
+  background-color: #e68a00;
+}
+
+/* Footer */
+.footer {
+  width: 100%;
+  height: 64px;
+  background-color: var(--bg-footer);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--white);
+}
+
+.footer-text,
+.footer-link {
+  font-family: var(--font-inter);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--white);
+  text-decoration: none;
+  line-height: 1.4;
+  padding: 0 4px;
+}
+
+.footer-link:hover {
+  text-decoration: underline;
+}
+
+.footer-dot {
+  width: 4px;
+  height: 4px;
+  background-color: var(--white);
+  border-radius: 50%;
+  display: inline-block;
+}

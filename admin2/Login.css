@@ -1,0 +1,381 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Poppins:wght@600;700&display=swap");
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background-color: #f5f7fa;
+  color: #1a1a1a;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Header */
+header {
+  background-color: #ffffff;
+  box-shadow: 0px 4px 10px 0px rgba(0, 0, 0, 0.05);
+  height: 80px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  z-index: 10;
+}
+
+.header-content {
+  width: 100%;
+  max-width: 1440px;
+  padding: 16px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo-container {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.logo-icon {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.logo-text {
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 1.3;
+  color: #2e7d32;
+}
+
+.close-button {
+  width: 48px;
+  height: 48px;
+  border-radius: 24px;
+  background-color: #f5f7fa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: none;
+}
+
+.close-button svg {
+  width: 24px;
+  height: 24px;
+  stroke: #666666;
+}
+
+/* Main Content */
+main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 56px 0;
+}
+
+.login-card {
+  display: flex;
+  width: 1152px;
+  height: 768px;
+  background-color: #ffffff;
+  border-radius: 20px 0 0 20px;
+  box-shadow: 0px 20px 40px 0px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* Left Side - Image */
+.card-left {
+  position: relative;
+  width: 644px;
+  height: 100%;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.card-left img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-left .overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to top,
+    rgba(255, 152, 0, 0.4),
+    rgba(255, 152, 0, 0)
+  );
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.card-left .text-overlay {
+  position: absolute;
+  top: 633px;
+  left: 0;
+  width: 100%;
+  padding: 16px;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card-left .text-overlay h2 {
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 1.3;
+  margin: 0;
+}
+
+.card-left .text-overlay p {
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 18px;
+  margin: 0;
+}
+
+/* Right Side - Form */
+.card-right {
+  width: 508px;
+  padding: 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background-color: #ffffff;
+}
+
+.form-title {
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  font-size: 32px;
+  color: #1a1a1a;
+  text-align: center;
+  margin-bottom: 0px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.input-group label {
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  color: #666666;
+  font-weight: 400;
+}
+
+.input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.input-wrapper input {
+  width: 100%;
+  height: 48px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 14px;
+  color: #1a1a1a;
+  outline: none;
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+}
+
+.input-wrapper input::placeholder {
+  color: #e0e0e0;
+}
+
+.input-wrapper input:focus {
+  border-color: #ff9800;
+}
+
+.input-icon {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.form-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  font-size: 12px;
+  font-family: "Inter", sans-serif;
+}
+
+.remember-me {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #666666;
+  cursor: pointer;
+}
+
+.remember-me input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  cursor: pointer;
+  accent-color: #ff9800;
+}
+
+.forgot-password {
+  color: #ff9800;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.submit-btn {
+  width: 100%;
+  height: 48px;
+  background-color: #ff9800;
+  color: white;
+  font-weight: 700;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: "Inter", sans-serif;
+}
+
+.submit-btn:hover {
+  background-color: #f57c00;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin: 4px 0;
+}
+
+.divider-line {
+  flex: 1;
+  height: 1px;
+  background-color: #e0e0e0;
+}
+
+.divider-text {
+  padding: 0 10px;
+  font-size: 10px;
+  color: #666666;
+  text-transform: uppercase;
+  font-family: "Inter", sans-serif;
+}
+
+.social-login {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.social-btn {
+  width: 100%;
+  height: 48px;
+  border: 1px solid #e0e0e0;
+  border-radius: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background-color: white;
+  cursor: pointer;
+  font-size: 16px;
+  color: #1a1a1a;
+  font-family: "Inter", sans-serif;
+  font-weight: 400;
+}
+
+.social-btn:hover {
+  background-color: #f9f9f9;
+}
+
+.social-btn img,
+.social-btn svg {
+  width: 24px;
+  height: 24px;
+}
+
+.bottom-link {
+  width: 100%;
+  text-align: right;
+  font-size: 12px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+  margin-top: auto;
+}
+
+.bottom-link span {
+  color: #1a1a1a;
+}
+
+.bottom-link a {
+  color: #ff9800;
+  text-decoration: underline;
+  font-weight: 400;
+}
+
+/* Footer */
+footer {
+  background-color: #363636;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.footer-content {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.footer-text {
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  color: #ffffff;
+  padding: 0 4px;
+}
+
+.footer-dot {
+  width: 4px;
+  height: 4px;
+  background-color: white;
+  border-radius: 50%;
+}

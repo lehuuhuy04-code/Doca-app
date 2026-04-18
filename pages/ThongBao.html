@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thông báo - DoCa</title>
+    <link rel="stylesheet" href="../assets/css/ThongBao.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Poppins:wght@700&family=Inter:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="navbar" role="banner">
+      <a href="/" class="navbar__logo" aria-label="DoCa – Trang chủ">
+        <img
+          class="navbar__logo-icon"
+          src="icon/Header/Logo.png"
+          alt=""
+          width="48"
+          height="48"
+        />
+        <span class="navbar__logo-text">DoCa</span>
+      </a>
+      <nav class="navbar__nav" aria-label="Chính">
+        <a href="" class="navbar__link navbar__link--active">Trang chủ</a>
+        <a href="CuaHangThuCung.html" class="navbar__link">Cửa hàng</a>
+        <a href="DichVu.html" class="navbar__link">Dịch vụ</a>
+        <a href="Event.html" class="navbar__link">Sự kiện</a>
+        <a href="Blog.html" class="navbar__link">Blog</a>
+        <a href="LienHe.html" class="navbar__link">Liên hệ</a>
+      </nav>
+      <div class="navbar__actions">
+        <div class="navbar__search-wrap">
+          <svg
+            class="navbar__search-icon"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <path
+              d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"
+              fill="currentColor"
+            />
+          </svg>
+          <input
+            type="search"
+            class="navbar__search"
+            placeholder="Tìm kiếm"
+            aria-label="Tìm kiếm"
+          />
+        </div>
+        <button type="button" class="navbar__cart" aria-label="Giỏ hàng">
+          <img
+            src="icon/Header/Basket.svg"
+            alt="Giỏ hàng"
+            width="24"
+            height="24"
+            aria-hidden="true"
+          />
+        </button>
+        <button type="button" class="navbar__btn-login">Đăng nhập</button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-wrapper">
+      <div class="content-container">
+        <div class="content-inner">
+          <!-- Main Section -->
+          <section class="main-section">
+            <!-- Page Header -->
+            <div class="page-header">
+              <div>
+                <h1 class="page-title">Thông báo</h1>
+                <p class="page-subtitle">
+                  Cập nhật những tin tức mới nhất về thú cưng của bạn.
+                </p>
+              </div>
+              <button class="mark-read-btn">
+                <svg class="check-icon" viewBox="0 0 18 22" fill="none">
+                  <path
+                    d="M5.025 6.5L0.7875 10.7375L1.85625 11.7875L5.04375 8.6L6.09375 7.55L5.025 6.5ZM9.2625 6.5L5.025 10.7375L6.075 11.8063L9.2625 8.61875L16.1625 15.5188L17.2125 14.45L9.2625 6.5ZM9.2625 10.7375L8.19375 11.7875L11.9063 15.5L12.975 14.45L9.2625 10.7375Z"
+                    fill="#0D121B"
+                  />
+                </svg>
+                <span>Đánh dấu đã đọc tất cả</span>
+              </button>
+            </div>
+
+            <!-- Tabs -->
+            <div class="tabs">
+              <button class="tab tab-active">Tất cả (8)</button>
+              <button class="tab">Đơn hàng</button>
+              <button class="tab">Lịch hẹn</button>
+              <button class="tab">Khuyến mãi</button>
+            </div>
+
+            <!-- Notifications List -->
+            <div class="notifications-list">
+              <!-- Notification 1 -->
+              <div class="notification-card">
+                <div class="notification-icon notification-icon-orange">
+                  <svg viewBox="0 0 24.02 28" fill="none">
+                    <path
+                      d="M10.9892 7.82639L7.53778 11.2778L8.9475 12.6875L10.9892 10.6458L15.0725 14.7292L16.4822 13.3194L10.9892 7.82639ZM5.20444 4.27778C4.66972 4.27778 4.21197 4.46817 3.83118 4.84896C3.45039 5.22975 3.26 5.6875 3.26 6.22222V19.8333C3.26 20.3681 3.45039 20.8258 3.83118 21.2066C4.21197 21.5874 4.66972 21.7778 5.20444 21.7778H6.17667V23.7222H8.12111V21.7778H15.8989V23.7222H17.8433V21.7778H18.8156C19.3503 21.7778 19.808 21.5874 20.1888 21.2066C20.5696 20.8258 20.76 20.3681 20.76 19.8333V6.22222C20.76 5.6875 20.5696 5.22975 20.1888 4.84896C19.808 4.46817 19.3503 4.27778 18.8156 4.27778H5.20444ZM5.20444 6.22222H18.8156V15.9444H5.20444V6.22222ZM5.20444 17.8889H18.8156V19.8333H5.20444V17.8889Z"
+                      fill="#FF9800"
+                    />
+                  </svg>
+                </div>
+                <div class="notification-content">
+                  <div class="notification-title-row">
+                    <h3 class="notification-title">
+                      Xác nhận đơn hàng #PET7821
+                    </h3>
+                    <span class="notification-dot"></span>
+                  </div>
+                  <p class="notification-text">
+                    Đơn hàng hạt Royal Canin của bạn đã được xác…
+                  </p>
+                </div>
+                <div class="notification-time">5 phút trước</div>
+              </div>
+
+              <!-- Notification 2 -->
+              <div class="notification-card">
+                <div class="notification-icon notification-icon-teal">
+                  <svg viewBox="0 0 24.02 28" fill="none">
+                    <path
+                      d="M10.9892 7.82639L7.53778 11.2778L8.9475 12.6875L10.9892 10.6458L15.0725 14.7292L16.4822 13.3194L10.9892 7.82639ZM5.20444 4.27778C4.66972 4.27778 4.21197 4.46817 3.83118 4.84896C3.45039 5.22975 3.26 5.6875 3.26 6.22222V19.8333C3.26 20.3681 3.45039 20.8258 3.83118 21.2066C4.21197 21.5874 4.66972 21.7778 5.20444 21.7778H6.17667V23.7222H8.12111V21.7778H15.8989V23.7222H17.8433V21.7778H18.8156C19.3503 21.7778 19.808 21.5874 20.1888 21.2066C20.5696 20.8258 20.76 20.3681 20.76 19.8333V6.22222C20.76 5.6875 20.5696 5.22975 20.1888 4.84896C19.808 4.46817 19.3503 4.27778 18.8156 4.27778H5.20444ZM5.20444 6.22222H18.8156V15.9444H5.20444V6.22222ZM5.20444 17.8889H18.8156V19.8333H5.20444V17.8889Z"
+                      fill="#14B8A6"
+                    />
+                  </svg>
+                </div>
+                <div class="notification-content">
+                  <div class="notification-title-row">
+                    <h3 class="notification-title">
+                      Nhắc lịch: Spa cho bé Bống
+                    </h3>
+                    <span class="notification-dot"></span>
+                  </div>
+                  <p class="notification-text">
+                    Đừng quên lịch hẹn cắt tỉa lông vào lúc 14:00 ngày…
+                  </p>
+                </div>
+                <div class="notification-time">2 giờ trước</div>
+              </div>
+
+              <!-- Notification 3 (Read) -->
+              <div class="notification-card notification-read">
+                <div class="notification-icon notification-icon-gray">
+                  <svg viewBox="0 0 24.02 28" fill="none">
+                    <path
+                      d="M8.12111 3.79167L6.17667 5.25V9.13889H5.20444C4.66972 9.13889 4.21197 9.32928 3.83118 9.71007C3.45039 10.0909 3.26 10.5486 3.26 11.0833V18.375C2.98454 18.375 2.75363 18.4682 2.56729 18.6545C2.38095 18.8409 2.28778 19.0718 2.28778 19.3472C2.28778 19.6227 2.38095 19.8536 2.56729 20.0399C2.75363 20.2263 2.98454 20.3194 3.26 20.3194H6.17667V21.7778H5.69056C5.41509 21.7778 5.18419 21.8709 4.99785 22.0573C4.8115 22.2436 4.71833 22.4745 4.71833 22.75C4.71833 23.0255 4.8115 23.2564 4.99785 23.4427C5.18419 23.6291 5.41509 23.7222 5.69056 23.7222H8.60722C8.88269 23.7222 9.11359 23.6291 9.29993 23.4427C9.48627 23.2564 9.57945 23.0255 9.57945 22.75C9.57945 22.4745 9.48627 22.2436 9.29993 22.0573C9.11359 21.8709 8.88269 21.7778 8.60722 21.7778H8.12111V20.3194H11.0378C11.3132 20.3194 11.5441 20.2263 11.7305 20.0399C11.9168 19.8536 12.01 19.6227 12.01 19.3472C12.01 19.0718 11.9168 18.8409 11.7305 18.6545C11.5441 18.4682 11.3132 18.375 11.0378 18.375V11.0833C11.0378 10.5486 10.8474 10.0909 10.4666 9.71007C10.0858 9.32928 9.62806 9.13889 9.09333 9.13889H8.12111V3.79167ZM5.20444 11.0833H9.09333V12.5417H7.39194C7.1975 12.5417 7.02736 12.6146 6.88153 12.7604C6.73569 12.9062 6.66278 13.0764 6.66278 13.2708C6.66278 13.4653 6.73569 13.6354 6.88153 13.7813C7.02736 13.9271 7.1975 14 7.39194 14H9.09333V15.4583H7.39194C7.1975 15.4583 7.02736 15.5313 6.88153 15.6771C6.73569 15.8229 6.66278 15.9931 6.66278 16.1875C6.66278 16.3819 6.73569 16.5521 6.88153 16.6979C7.02736 16.8438 7.1975 16.9167 7.39194 16.9167H9.09333V18.375H5.20444V11.0833ZM14.9267 4.27778C14.3919 4.27778 13.9342 4.46817 13.5534 4.84896C13.1726 5.22975 12.9822 5.6875 12.9822 6.22222V12.5417C12.9822 13.0116 13.0632 13.4005 13.2253 13.7083C13.3873 14.0162 13.5575 14.2836 13.7357 14.5104C13.9139 14.7373 14.076 14.9196 14.2218 15.0573C14.3676 15.195 14.4406 15.3287 14.4406 15.4583V15.9444C14.1651 15.9444 13.9342 16.0376 13.7478 16.224C13.5615 16.4103 13.4683 16.6412 13.4683 16.9167C13.4683 17.1921 13.5615 17.423 13.7478 17.6094C13.9342 17.7957 14.1651 17.8889 14.4406 17.8889H19.3017C19.5771 17.8889 19.808 17.7957 19.9944 17.6094C20.1807 17.423 20.2739 17.1921 20.2739 16.9167C20.2739 16.6412 20.1807 16.4103 19.9944 16.224C19.808 16.0376 19.5771 15.9444 19.3017 15.9444V15.4583C19.3017 15.3287 19.3827 15.1829 19.5447 15.0208C19.7068 14.8588 19.885 14.6644 20.0794 14.4375C20.2577 14.2106 20.4157 13.9433 20.5534 13.6354C20.6911 13.3275 20.76 12.963 20.76 12.5417V6.22222C20.76 5.6875 20.5696 5.22975 20.1888 4.84896C19.808 4.46817 19.3503 4.27778 18.8156 4.27778H14.9267ZM14.9267 12.0556H18.8156V12.5417C18.8156 12.7847 18.7426 12.9954 18.5968 13.1736C18.451 13.3519 18.2889 13.5463 18.1107 13.7569C17.9325 13.9676 17.7623 14.2025 17.6003 14.4618C17.4382 14.7211 17.3572 15.0532 17.3572 15.4583V15.9444H16.385V15.4583C16.385 15.0694 16.308 14.7454 16.1541 14.4861C16.0002 14.2269 15.8341 13.9919 15.6558 13.7813C15.4776 13.5706 15.3115 13.3721 15.1576 13.1858C15.0036 12.9994 14.9267 12.7847 14.9267 12.5417V12.0556ZM14.9267 9.13889H18.8156V10.5972H14.9267V9.13889ZM14.9267 6.22222H18.8156V7.68056H14.9267V6.22222Z"
+                      fill="#6B7280"
+                    />
+                  </svg>
+                </div>
+                <div class="notification-content">
+                  <h3 class="notification-title notification-title-read">
+                    Đơn hàng đang được giao
+                  </h3>
+                  <p class="notification-text">
+                    Shipper đang trên đường giao đơn hàng #PET7790…
+                  </p>
+                </div>
+                <div class="notification-time">Hôm qua</div>
+              </div>
+
+              <!-- Notification 4 (Read) -->
+              <div class="notification-card notification-read">
+                <div class="notification-icon notification-icon-gray">
+                  <svg viewBox="0 0 24.02 28" fill="none">
+                    <path
+                      d="M10.9892 7.82639L7.53778 11.2778L8.9475 12.6875L10.9892 10.6458L15.0725 14.7292L16.4822 13.3194L10.9892 7.82639ZM5.20444 4.27778C4.66972 4.27778 4.21197 4.46817 3.83118 4.84896C3.45039 5.22975 3.26 5.6875 3.26 6.22222V19.8333C3.26 20.3681 3.45039 20.8258 3.83118 21.2066C4.21197 21.5874 4.66972 21.7778 5.20444 21.7778H6.17667V23.7222H8.12111V21.7778H15.8989V23.7222H17.8433V21.7778H18.8156C19.3503 21.7778 19.808 21.5874 20.1888 21.2066C20.5696 20.8258 20.76 20.3681 20.76 19.8333V6.22222C20.76 5.6875 20.5696 5.22975 20.1888 4.84896C19.808 4.46817 19.3503 4.27778 18.8156 4.27778H5.20444ZM5.20444 6.22222H18.8156V15.9444H5.20444V6.22222ZM5.20444 17.8889H18.8156V19.8333H5.20444V17.8889Z"
+                      fill="#6B7280"
+                    />
+                  </svg>
+                </div>
+                <div class="notification-content">
+                  <h3 class="notification-title notification-title-read">
+                    Lịch tiêm chủng định kỳ
+                  </h3>
+                  <p class="notification-text">
+                    Bé Lu cần được tiêm nhắc lại vắc xin 5 bệnh vào…
+                  </p>
+                </div>
+                <div class="notification-time">3 ngày trước</div>
+              </div>
+
+              <!-- Notification 5 (Read) -->
+              <div class="notification-card notification-read">
+                <div class="notification-icon notification-icon-gray">
+                  <svg viewBox="0 0 24.02 28" fill="none">
+                    <path
+                      d="M12.01 6.22222C13.2253 6.22222 14.2583 6.64757 15.109 7.49826C15.9597 8.34896 16.385 9.38194 16.385 10.5972C16.385 11.8125 15.9597 12.8455 15.109 13.6962C14.2583 14.5469 13.2253 14.9722 12.01 14.9722C10.7947 14.9722 9.76174 14.5469 8.91104 13.6962C8.06035 12.8455 7.635 11.8125 7.635 10.5972C7.635 9.38194 8.06035 8.34896 8.91104 7.49826C9.76174 6.64757 10.7947 6.22222 12.01 6.22222ZM9.16625 16.2361C9.49032 16.4144 9.83465 16.5561 10.1992 16.6615C10.5638 16.7668 10.9325 16.8356 11.3051 16.8681L8.85028 21.7778H6.41972L9.16625 16.2361ZM14.8538 16.2361L17.6246 21.7778H15.1697L13.1038 17.6458L13.5656 16.7222C13.7924 16.6574 14.0112 16.5885 14.2218 16.5156C14.4325 16.4427 14.6431 16.3495 14.8538 16.2361ZM6.56556 7.38889C6.29009 7.8588 6.07539 8.36516 5.92146 8.90799C5.76752 9.45081 5.69056 10.0139 5.69056 10.5972C5.69056 11.1806 5.76752 11.7436 5.92146 12.2865C6.07539 12.8293 6.29009 13.3356 6.56556 13.8056C5.885 13.5787 5.32597 13.1777 4.88847 12.6024C4.45097 12.0272 4.23222 11.3588 4.23222 10.5972C4.23222 9.83565 4.45097 9.16725 4.88847 8.59201C5.32597 8.01678 5.885 7.61574 6.56556 7.38889ZM17.4544 7.38889C18.135 7.61574 18.694 8.01678 19.1315 8.59201C19.569 9.16725 19.7878 9.83565 19.7878 10.5972C19.7878 11.3588 19.569 12.0272 19.1315 12.6024C18.694 13.1777 18.135 13.5787 17.4544 13.8056C17.7299 13.3356 17.9446 12.8293 18.0985 12.2865C18.2525 11.7436 18.3294 11.1806 18.3294 10.5972C18.3294 10.0139 18.2525 9.45081 18.0985 8.90799C17.9446 8.36516 17.7299 7.8588 17.4544 7.38889ZM12.01 4.27778C11.3619 4.27778 10.7421 4.37095 10.1506 4.55729C9.55919 4.74363 9.01231 4.99884 8.51 5.32292C8.36417 5.29051 8.21833 5.27025 8.0725 5.26215C7.92667 5.25405 7.77273 5.25 7.61069 5.25C6.13616 5.25 4.88037 5.76852 3.84333 6.80556C2.8063 7.84259 2.28778 9.09838 2.28778 10.5729C2.28778 11.9826 2.75769 13.1898 3.6975 14.1944C4.63731 15.1991 5.79588 15.7581 7.17319 15.8715L3.26 23.7222H10.0656L12.01 19.8333L13.9544 23.7222H20.76L16.8711 15.9201C18.2484 15.7905 19.4029 15.2234 20.3347 14.2188C21.2664 13.2141 21.7322 12.0069 21.7322 10.5972C21.7322 9.10648 21.2137 7.84259 20.1767 6.80556C19.1396 5.76852 17.8757 5.25 16.385 5.25C16.2392 5.25 16.0893 5.25405 15.9353 5.26215C15.7814 5.27025 15.6315 5.29051 15.4857 5.32292C14.9834 4.99884 14.4406 4.74363 13.8572 4.55729C13.2739 4.37095 12.6581 4.27778 12.01 4.27778ZM10.2114 7.92361L10.8919 10.1354L9.09333 11.4236H11.3051L12.01 13.7569L12.7149 11.4236H14.9267L13.1281 10.1354L13.8086 7.92361L12.01 9.28472L10.2114 7.92361Z"
+                      fill="#6B7280"
+                    />
+                  </svg>
+                </div>
+                <div class="notification-content">
+                  <h3 class="notification-title notification-title-read">
+                    Giao hàng thành công
+                  </h3>
+                  <p class="notification-text">
+                    Đơn hàng #PET7752 đã được giao thành công. Hã…
+                  </p>
+                </div>
+                <div class="notification-time">1 tuần trước</div>
+              </div>
+            </div>
+
+            <!-- Load More Button -->
+            <div class="load-more-section">
+              <button class="load-more-btn">Xem các thông báo cũ hơn</button>
+            </div>
+          </section>
+
+          <!-- Sidebar -->
+          <aside class="sidebar">
+            <!-- Schedule Card -->
+            <div class="schedule-card">
+              <h2 class="schedule-title">Lịch trình sắp tới</h2>
+
+              <div class="schedule-items">
+                <!-- Schedule Item 1 -->
+                <div class="schedule-item">
+                  <div class="schedule-date schedule-date-active">
+                    <div class="schedule-day">T2</div>
+                    <div class="schedule-number">12</div>
+                  </div>
+                  <div class="schedule-info">
+                    <div class="schedule-event">Cắt tỉa lông</div>
+                    <div class="schedule-time">14:00 - Bé Bống</div>
+                  </div>
+                </div>
+
+                <!-- Schedule Item 2 -->
+                <div class="schedule-item">
+                  <div class="schedule-date">
+                    <div class="schedule-day">T4</div>
+                    <div class="schedule-number">14</div>
+                  </div>
+                  <div class="schedule-info">
+                    <div class="schedule-event">Khám sức khỏe</div>
+                    <div class="schedule-time">09:30 - Bé Lu</div>
+                  </div>
+                </div>
+              </div>
+
+              <button class="schedule-btn">Đặt lịch mới</button>
+            </div>
+
+            <!-- Promo Card -->
+            <div class="promo-card">
+              <div class="promo-icon">
+                <svg viewBox="0 0 100.015 119.994" fill="none">
+                  <path
+                    d="M8.34289 18.3324L29.1751 76.6626L66.6731 39.1646L8.34289 18.3324ZM22.0922 32.0816L51.4656 42.4977L32.5083 61.4551L22.0922 32.0816ZM60.6318 57.7053L56.257 62.08L79.5891 85.4121C81.8112 87.6342 84.4847 88.7453 87.6095 88.7453C90.7343 88.7453 93.4078 87.6342 95.6299 85.4121L98.1298 82.9122L93.755 78.5375L91.2551 81.0373C90.283 82.0095 89.0678 82.4956 87.6095 82.4956C86.1512 82.4956 84.936 82.0095 83.9639 81.0373L60.6318 57.7053ZM43.966 74.371L39.5912 78.7458L42.0911 81.2457C43.0633 82.2178 43.5493 83.3983 43.5493 84.7871C43.5493 86.176 43.0633 87.3565 42.0911 88.3286L39.3829 91.0368L43.7577 95.4116L46.4659 92.7034C48.688 90.4813 49.799 87.8425 49.799 84.7871C49.799 81.7318 48.688 79.093 46.4659 76.8709L43.966 74.371ZM52.2989 66.0381L47.9241 70.4129L62.9233 85.4121C63.8955 86.3843 64.3816 87.5995 64.3816 89.0578C64.3816 90.516 63.8955 91.7312 62.9233 92.7034L56.257 99.3697L60.6318 103.744L67.2981 97.0782C69.5202 94.8561 70.6312 92.1826 70.6312 89.0578C70.6312 85.9329 69.5202 83.2594 67.2981 81.0373L52.2989 66.0381ZM68.9647 49.3724L64.5899 53.7471L71.2562 60.4134C73.4783 62.6355 76.1518 63.7466 79.2766 63.7466C82.4014 63.7466 85.0749 62.6355 87.297 60.4134L93.9633 53.7471L89.5886 49.3724L82.9222 56.0387C81.9501 57.0108 80.7349 57.4969 79.2766 57.4969C77.8184 57.4969 76.6031 57.0108 75.631 56.0387L68.9647 49.3724Z"
+                    fill="white"
+                  />
+                </svg>
+              </div>
+              <div class="promo-content">
+                <div class="promo-label">Khuyến mãi hot</div>
+                <h3 class="promo-title">Giảm 20% cho gói Spa đầu tiên</h3>
+                <button class="promo-btn">Nhận mã ngay</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+      <div class="footer__main">
+        <div class="footer__brand">
+          <div class="footer__logo-row">
+            <img
+              class="footer__logo-icon"
+              src="images/TrangChu/Logho-white-version 1.png"
+              alt=""
+              width="48"
+              height="48"
+            />
+            <span class="footer__logo-text">DoCa</span>
+          </div>
+          <p class="footer__brand-desc">
+            Chuỗi cửa hàng thú cưng cao cấp hàng đầu Việt Nam. Chúng tôi mang
+            lại sự an tâm tuyệt đối cho chủ nuôi.
+          </p>
+          <div class="social-icons">
+            <a href="#" class="social-icon">
+              <img
+                src="icon/Footer/Icon-14.svg"
+                alt="Facebook"
+                width="20"
+                height="20"
+              />
+            </a>
+            <a href="#" class="social-icon">
+              <img
+                src="icon/Footer/Icon-1.svg"
+                alt="Instagram"
+                width="20"
+                height="20"
+              />
+            </a>
+            <a href="#" class="social-icon">
+              <img
+                src="icon/Footer/Icon-10.svg"
+                alt="Youtube"
+                width="20"
+                height="20"
+              />
+            </a>
+          </div>
+        </div>
+
+        <div class="footer__links-group">
+          <h3 class="footer__links-title">Về chúng tôi</h3>
+          <nav class="footer__links">
+            <a href="/gioi-thieu" class="footer__link">Giới thiệu cửa hàng</a>
+            <a href="/bac-si" class="footer__link">Đội ngũ bác sĩ</a>
+            <a href="/tuyen-dung" class="footer__link">Tuyển dụng</a>
+            <a href="/tin-tuc" class="footer__link">Tin tức & Blog</a>
+          </nav>
+        </div>
+        <div class="footer__links-group">
+          <h3 class="footer__links-title">Chính sách</h3>
+          <nav class="footer__links">
+            <a href="/bao-hanh" class="footer__link">Chính sách bảo hành</a>
+            <a href="/van-chuyen" class="footer__link">Chính sách vận chuyển</a>
+            <a href="/doi-tra" class="footer__link">Đổi trả & Hoàn tiền</a>
+            <a href="/bao-mat" class="footer__link">Bảo mật thông tin</a>
+          </nav>
+        </div>
+        <div class="footer__links-group">
+          <h3 class="footer__links-title">Liên hệ</h3>
+          <div class="footer__links">
+            <div class="footer__contact-item">
+              <img
+                src="icon/Footer/Icon-4.svg "
+                alt="Địa chỉ"
+                width="16"
+                height="16"
+              />
+              <span class="footer__contact-text"
+                >123 Đường Thú Cưng, Quận 1, TP. Hồ Chí Minh</span
+              >
+            </div>
+            <div class="footer__contact-item">
+              <img
+                src="icon/Footer/Icon.svg"
+                alt="Địa chỉ"
+                width="16"
+                height="16"
+              />
+              <span class="footer__contact-text">1900 8888 (Tư vấn 24/7)</span>
+            </div>
+            <div class="footer__contact-item">
+              <img
+                src="icon/Footer/Icon (1).svg"
+                alt="Địa chỉ"
+                width="16"
+                height="16"
+              />
+              <a
+                href="mailto:contact@petshoppro.vn"
+                class="footer__link footer__contact-text"
+                >contact@petshoppro.vn</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p class="footer__copyright">
+          © 2024 Petshop Pro. All rights reserved. Designed with ❤️ for pets.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

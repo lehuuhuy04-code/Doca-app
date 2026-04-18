@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hồ sơ thú cưng - DoCa</title>
+    <link rel="stylesheet" href="HoSoThuCung.css">
+</head>
+<body>
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo"></div>
+            <h1 class="brand-name">DoCa</h1>
+        </div>
+
+        <nav class="nav-menu">
+            <a href="#" class="nav-item">
+                <svg class="nav-icon" viewBox="0 0 20 24" fill="none">
+                    <path d="M10.8333 14.5V19.5H17.5V14.5H10.8333ZM2.5 11.1667V19.5H9.16667V11.1667H2.5ZM10.8333 4.5V12.8333H17.5V4.5H10.8333ZM2.5 4.5V9.5H9.16667V4.5H2.5ZM4.16667 12.8333H7.5V17.8333H4.16667V12.8333ZM12.5 6.16667H15.8333V11.1667H12.5V6.16667ZM12.5 16.1667H15.8333V17.8333H12.5V16.1667ZM4.16667 6.16667H7.5V7.83333H4.16667V6.16667Z" fill="#475569"/>
+                </svg>
+                <span>Tổng quan</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <svg class="nav-icon" viewBox="0 0 24.02 28" fill="none">
+                    <path d="M11.0378 6.78125V13.441L5.20444 16.8194V10.1597L11.0378 6.78125ZM12.9822 6.78125L18.8156 10.1597V16.8194L12.9822 13.441V6.78125ZM11.0378 4.54514L4.23222 8.45833C3.92435 8.63657 3.68535 8.87153 3.51521 9.16319C3.34507 9.45486 3.26 9.77894 3.26 10.1354V17.8646C3.26 18.2211 3.34507 18.5451 3.51521 18.8368C3.68535 19.1285 3.92435 19.3634 4.23222 19.5417L11.0378 23.4549C11.3456 23.6331 11.6697 23.7222 12.01 23.7222C12.3503 23.7222 12.6744 23.6331 12.9822 23.4549L19.7878 19.5417C20.0956 19.3634 20.3347 19.1285 20.5048 18.8368C20.6749 18.5451 20.76 18.2211 20.76 17.8646V10.1354C20.76 9.77894 20.6749 9.45486 20.5048 9.16319C20.3347 8.87153 20.0956 8.63657 19.7878 8.45833L12.9822 4.54514C12.6744 4.3669 12.3503 4.27778 12.01 4.27778C11.6697 4.27778 11.3456 4.3669 11.0378 4.54514Z" fill="#475569"/>
+                </svg>
+                <span>Đơn hàng</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <svg class="nav-icon" viewBox="0 0 24.02 28" fill="none">
+                    <path d="M18.8156 5.25L12.01 12.0556L9.72528 9.77083C9.85491 9.52778 9.94403 9.26852 9.99264 8.99306C10.0413 8.71759 10.0656 8.44213 10.0656 8.16667C10.0656 7.09722 9.68477 6.18171 8.92319 5.42014C8.16162 4.65856 7.24611 4.27778 6.17667 4.27778C5.10722 4.27778 4.19171 4.65856 3.43014 5.42014C2.66856 6.18171 2.28778 7.09722 2.28778 8.16667C2.28778 9.23611 2.66856 10.1516 3.43014 10.9132C4.19171 11.6748 5.10722 12.0556 6.17667 12.0556C6.45213 12.0556 6.72759 12.0313 7.00306 11.9826C7.27852 11.934 7.53778 11.8449 7.78083 11.7153L10.0656 14L7.78083 16.2847C7.53778 16.1551 7.27852 16.066 7.00306 16.0174C6.72759 15.9688 6.45213 15.9444 6.17667 15.9444C5.10722 15.9444 4.19171 16.3252 3.43014 17.0868C2.66856 17.8484 2.28778 18.7639 2.28778 19.8333C2.28778 20.9028 2.66856 21.8183 3.43014 22.5799C4.19171 23.3414 5.10722 23.7222 6.17667 23.7222C7.24611 23.7222 8.16162 23.3414 8.92319 22.5799C9.68477 21.8183 10.0656 20.9028 10.0656 19.8333C10.0656 19.5579 10.0413 19.2824 9.99264 19.0069C9.94403 18.7315 9.85491 18.4722 9.72528 18.2292L21.7322 6.22222V5.25H18.8156Z" fill="#475569"/>
+                </svg>
+                <span>Lịch chăm sóc</span>
+            </a>
+
+            <a href="#" class="nav-item active">
+                <svg class="nav-icon" viewBox="0 0 20 24" fill="none">
+                    <path d="M3.75 11.8958C3.16667 11.8958 2.67361 12.0972 2.27083 12.5C1.86806 12.9028 1.66667 13.3958 1.66667 13.9792C1.66667 14.5625 1.86806 15.0556 2.27083 15.4583C2.67361 15.8611 3.16667 16.0625 3.75 16.0625C4.33333 16.0625 4.82639 15.8611 5.22917 15.4583C5.63194 15.0556 5.83333 14.5625 5.83333 13.9792C5.83333 13.3958 5.63194 12.9028 5.22917 12.5C4.82639 12.0972 4.33333 11.8958 3.75 11.8958ZM7.5 15.2292C6.91667 15.2292 6.42361 15.4306 6.02083 15.8333C5.61806 16.2361 5.41667 16.7292 5.41667 17.3125C5.41667 17.8958 5.61806 18.3889 6.02083 18.7917C6.42361 19.1944 6.91667 19.3958 7.5 19.3958C8.08333 19.3958 8.57639 19.1944 8.97917 18.7917C9.38195 18.3889 9.58333 17.8958 9.58333 17.3125C9.58333 16.7292 9.38195 16.2361 8.97917 15.8333C8.57639 15.4306 8.08333 15.2292 7.5 15.2292ZM12.5 15.2292C11.9167 15.2292 11.4236 15.4306 11.0208 15.8333C10.6181 16.2361 10.4167 16.7292 10.4167 17.3125C10.4167 17.8958 10.6181 18.3889 11.0208 18.7917C11.4236 19.1944 11.9167 19.3958 12.5 19.3958C13.0833 19.3958 13.5764 19.1944 13.9792 18.7917C14.3819 18.3889 14.5833 17.8958 14.5833 17.3125C14.5833 16.7292 14.3819 16.2361 13.9792 15.8333C13.5764 15.4306 13.0833 15.2292 12.5 15.2292ZM16.25 11.8958C15.6667 11.8958 15.1736 12.0972 14.7708 12.5C14.3681 12.9028 14.1667 13.3958 14.1667 13.9792C14.1667 14.5625 14.3681 15.0556 14.7708 15.4583C15.1736 15.8611 15.6667 16.0625 16.25 16.0625C16.8333 16.0625 17.3264 15.8611 17.7292 15.4583C18.1319 15.0556 18.3333 14.5625 18.3333 13.9792C18.3333 13.3958 18.1319 12.9028 17.7292 12.5C17.3264 12.0972 16.8333 11.8958 16.25 11.8958Z" fill="white"/>
+                </svg>
+                <span>Hồ sơ thú cưng</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <svg class="nav-icon" viewBox="0 0 24.02 28" fill="none">
+                    <path d="M10.9892 10.5486L16.4822 16.0417L15.0968 17.4271L10.9892 13.3194L8.9475 15.3611L7.56208 13.9757L10.9892 10.5486ZM12.01 4.27778C9.75769 4.84491 7.89831 6.13715 6.43187 8.15451C4.96544 10.1719 4.23222 12.412 4.23222 14.875V20.8056L12.01 23.7222L19.7878 20.8056V14.875C19.7878 12.412 19.0546 10.1719 17.5881 8.15451C16.1217 6.13715 14.2623 4.84491 12.01 4.27778Z" fill="#475569"/>
+                </svg>
+                <span>Bảo hành</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <svg class="nav-icon" viewBox="0 0 24.02 28" fill="none">
+                    <path d="M11.0381 5.25V7.19444H18.8159V14.0972C18.8159 15.9931 18.1556 17.6013 16.835 18.9219C15.5144 20.2425 13.9061 20.9028 12.0103 20.9028C10.1145 20.9028 8.50626 20.2425 7.18566 18.9219C5.86505 17.6013 5.20475 15.9931 5.20475 14.0972V8.16667H4.23253C3.69781 8.16667 3.24005 8.35706 2.85927 8.73785C2.47848 9.11863 2.28809 9.57639 2.28809 10.1111V12.0556C2.28809 12.3958 2.37316 12.7159 2.54329 13.0156C2.71343 13.3154 2.95244 13.5544 3.26031 13.7326L3.33322 15.0208C3.46285 16.1227 3.78288 17.1435 4.29329 18.0833C4.80371 19.0231 5.44376 19.8414 6.21343 20.5382C6.98311 21.235 7.86621 21.7778 8.86274 22.1667C9.85927 22.5556 10.9085 22.75 12.0103 22.75C13.1122 22.75 14.1573 22.5556 15.1457 22.1667C16.1342 21.7778 17.0173 21.239 17.795 20.5503C18.5728 19.8617 19.2129 19.0475 19.7152 18.1076C20.2175 17.1678 20.5416 16.147 20.6874 15.0451L20.7603 13.7813C21.0682 13.6354 21.3072 13.4167 21.4773 13.125C21.6475 12.8333 21.7325 12.5255 21.7325 12.2014V9.96528C21.7325 9.6412 21.6475 9.33333 21.4773 9.04167C21.3072 8.75 21.0682 8.53125 20.7603 8.38542V7.19444C20.7603 6.65972 20.5699 6.20197 20.1891 5.82118C19.8083 5.44039 19.3506 5.25 18.8159 5.25H11.0381Z" fill="#475569"/>
+                </svg>
+                <span>Hỗ trợ khách hàng</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-profile">
+                <div class="user-avatar"></div>
+                <div class="user-info">
+                    <div class="user-name">Staff User</div>
+                    <div class="user-email">staff@petshop.vn</div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <h2 class="page-title">Hồ sơ thú cưng</h2>
+            <div class="search-container">
+                <svg class="search-icon" viewBox="0 0 24.01 27.9883" fill="none">
+                    <path d="M19.3908 5.24781L13.2684 11.3703C12.7825 10.9815 12.2237 10.6738 11.592 10.447C10.9603 10.2203 10.2881 10.1069 9.57546 10.1069C7.80999 10.1069 6.31582 10.7183 5.09295 11.9412C3.87008 13.1641 3.25864 14.6582 3.25864 16.4237C3.25864 18.1892 3.87008 19.6834 5.09295 20.9062C6.31582 22.1291 7.80999 22.7405 9.57546 22.7405C11.3409 22.7405 12.8351 22.1291 14.058 20.9062C15.2808 19.6834 15.8923 18.1892 15.8923 16.4237C15.8923 15.711 15.7789 15.0389 15.5521 14.4072C15.3254 13.7755 15.0176 13.2167 14.6289 12.7308L20.7514 6.60836L19.3908 5.24781ZM9.57546 12.0505C10.7902 12.0505 11.8228 12.4757 12.6731 13.326C13.5235 14.1764 13.9486 15.2089 13.9486 16.4237C13.9486 17.6385 13.5235 18.671 12.6731 19.5214C11.8228 20.3717 10.7902 20.7969 9.57546 20.7969C8.36068 20.7969 7.32813 20.3717 6.47779 19.5214C5.62745 18.671 5.20228 17.6385 5.20228 16.4237C5.20228 15.2089 5.62745 14.1764 6.47779 13.326C7.32813 12.4757 8.36068 12.0505 9.57546 12.0505Z" fill="#94A3B8"/>
+                </svg>
+                <input type="text" class="search-input" placeholder="">
+            </div>
+            <div class="header-actions">
+                <button class="icon-btn notification-btn">
+                    <svg viewBox="0 0 24.02 28" fill="none">
+                        <path d="M4.23222 7.19444V9.13889H6.17667V15.9444C6.17667 17.2894 6.58176 18.4844 7.39194 19.5295C8.20213 20.5747 9.25537 21.2593 10.5517 21.5833V22.2639C10.5517 22.669 10.6934 23.0133 10.977 23.2969C11.2606 23.5804 11.6049 23.7222 12.01 23.7222C12.4151 23.7222 12.7594 23.5804 13.043 23.2969C13.3266 23.0133 13.4683 22.669 13.4683 22.2639V21.5833C14.7646 21.2593 15.8179 20.5747 16.6281 19.5295C17.4382 18.4844 17.8433 17.2894 17.8433 15.9444V9.13889H19.7878V7.19444H4.23222Z" fill="#475569"/>
+                    </svg>
+                    <span class="notification-badge"></span>
+                </button>
+                <button class="icon-btn">
+                    <svg viewBox="0 0 24.02 28" fill="none">
+                        <path d="M9.33639 4.27778L8.9475 7.38889C8.73685 7.46991 8.53836 7.56713 8.35201 7.68056C8.16567 7.79398 7.98338 7.91551 7.80514 8.04514L4.91278 6.82986L2.23917 11.4479L4.74264 13.3438C4.72644 13.4572 4.71833 13.5666 4.71833 13.6719C4.71833 13.7772 4.71833 13.8866 4.71833 14C4.71833 14.1134 4.71833 14.2228 4.71833 14.3281C4.71833 14.4334 4.72644 14.5428 4.74264 14.6563L2.23917 16.5521L4.91278 21.1701L7.80514 19.9549C7.98338 20.0845 8.16972 20.206 8.36417 20.3194C8.55861 20.4329 8.75306 20.5301 8.9475 20.6111L9.33639 23.7222H14.6836L15.0725 20.6111C15.2831 20.5501 15.4816 20.4329 15.668 20.3194C15.8543 20.206 16.0366 20.0845 16.2149 19.9549L19.1072 21.1701L21.7808 16.5521L19.2774 14.6563C19.2936 14.5428 19.3017 14.4334 19.3017 14.3281C19.3017 14.2228 19.3017 14.1134 19.3017 14C19.3017 13.8866 19.3017 13.7772 19.3017 13.6719C19.3017 13.5666 19.2855 13.4572 19.2531 13.3438L21.7565 11.4479L19.0829 6.82986L16.2149 8.04514C16.0366 7.91551 15.8503 7.79398 15.6558 7.68056C15.4614 7.56713 15.2669 7.46991 15.0725 7.38889L14.6836 4.27778H9.33639Z" fill="#475569"/>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Filter Toolbar -->
+        <div class="filter-toolbar">
+            <button class="btn-add-pet">
+                <svg viewBox="0 0 18 22" fill="none">
+                    <path d="M8.25 10.25H3.75V11.75H8.25V16.25H9.75V11.75H14.25V10.25H9.75V5.75H8.25V10.25Z" fill="white"/>
+                </svg>
+                Thêm thú cưng
+            </button>
+
+            <div class="filter-group">
+                <button class="filter-btn active">Tất cả</button>
+                <button class="filter-btn">Mới bán</button>
+                <button class="filter-btn">Cần bán hàng</button>
+                <button class="filter-btn">Cânh bảo sức khỏe</button>
+            </div>
+        </div>
+
+        <!-- Pet Records Table -->
+        <div class="table-container">
+            <table class="pet-table">
+                <thead>
+                    <tr>
+                        <th class="text-left">TÊN THÚ CƯNG & GIỐNG</th>
+                        <th class="text-left">CHỦ NUÔI</th>
+                        <th class="text-left">NGÀY MUA</th>
+                        <th class="text-right">THAO TÁC</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="row-selected">
+                        <td>
+                            <div class="pet-info">
+                                <div class="user-avatar" style="width: 40px; height: 40px; border-radius: 10%; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #eee;">
+                                    <img src="/DoCaStaff/Icon/HoSoThuCung/2.png" alt="Avatar" style="width: 100%; height: 100%; object-fit: cover;">
+                                </div>
+                                <div class="pet-details">
+                                    <div class="pet-name">Luna</div>
+                                    <div class="pet-breed">Golden Retriever</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>Sarah Jenkins</td>
+                        <td>12/10/2023</td>
+                        <td class="text-right">
+                            <button class="btn-view active-btn">XEM HỒ SƠ</button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <div class="pet-info">
+                                <div class="user-avatar" style="width: 40px; height: 40px; border-radius: 10%; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #eee;">
+                                    <img src="/DoCaStaff/Icon/HoSoThuCung/3.png" alt="Avatar" style="width: 100%; height: 100%; object-fit: cover;">
+                                </div>
+                                <div class="pet-details">
+                                    <div class="pet-name">Bruno</div>
+                                    <div class="pet-breed">French Bulldog</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>Mike Rossi</td>
+                        <td>28/09/2023</td>
+                        <td class="text-right">
+                            <button class="btn-view">XEM HỒ SƠ</button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <div class="pet-info">
+                                <div class="user-avatar" style="width: 40px; height: 40px; border-radius: 10%; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #eee;">
+                                    <img src="/DoCaStaff/Icon/HoSoThuCung/4.png" alt="Avatar" style="width: 100%; height: 100%; object-fit: cover;">
+                                </div>
+                                <div class="pet-details">
+                                    <div class="pet-name">Mochi</div>
+                                    <div class="pet-breed">Mèo Xiêm</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>David Chen</td>
+                        <td>05/11/2023</td>
+                        <td class="text-right">
+                            <button class="btn-view">XEM HỒ SƠ</button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <div class="pet-info">
+                                <div class="user-avatar" style="width: 40px; height: 40px; border-radius: 10%; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #eee;">
+                                    <img src="/DoCaStaff/Icon/HoSoThuCung/5.png" alt="Avatar" style="width: 100%; height: 100%; object-fit: cover;">
+                                </div>
+                                <div class="pet-details">
+                                    <div class="pet-name">Cooper</div>
+                                    <div class="pet-breed">Beagle</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>Emily Blunt</td>
+                        <td>01/12/2023</td>
+                        <td class="text-right">
+                            <button class="btn-view">XEM HỒ SƠ</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <!-- Right Panel - Pet Detail -->
+    <aside class="right-panel">
+        <div class="panel-header">
+            <button class="btn-edit">
+                <svg viewBox="0 0 18 22" fill="none">
+                    <path d="M3.75 5.75H4.81875L12.15 13.0812L11.0813 14.15L3.75 6.81875V5.75ZM2.25 4.25V7.4375L12.15 17.3188C12.3 17.4563 12.4656 17.5625 12.6469 17.6375C12.8281 17.7125 13.0188 17.75 13.2188 17.75C13.4188 17.75 13.6125 17.7125 13.8 17.6375C13.9875 17.5625 14.15 17.45 14.2875 17.3L15.3188 16.25C15.4688 16.1125 15.5781 15.95 15.6469 15.7625C15.7156 15.575 15.75 15.3875 15.75 15.2C15.75 15 15.7156 14.8094 15.6469 14.6281C15.5781 14.4469 15.4688 14.2812 15.3188 14.1312L5.4375 4.25H2.25Z" fill="#0F172A"/>
+                </svg>
+                Chỉnh sửa
+            </button>
+            <button class="btn-more">
+                <svg viewBox="0 0 18 22" fill="none">
+                    <path d="M9 5C8.5875 5 8.23438 5.14687 7.94063 5.44063C7.64687 5.73438 7.5 6.0875 7.5 6.5C7.5 6.9125 7.64687 7.26563 7.94063 7.55938C8.23438 7.85313 8.5875 8 9 8C9.4125 8 9.76563 7.85313 10.0594 7.55938C10.3531 7.26563 10.5 6.9125 10.5 6.5C10.5 6.0875 10.3531 5.73438 10.0594 5.44063C9.76563 5.14687 9.4125 5 9 5ZM9 9.5C8.5875 9.5 8.23438 9.64688 7.94063 9.94063C7.64687 10.2344 7.5 10.5875 7.5 11C7.5 11.4125 7.64687 11.7656 7.94063 12.0594C8.23438 12.3531 8.5875 12.5 9 12.5C9.4125 12.5 9.76563 12.3531 10.0594 12.0594C10.3531 11.7656 10.5 11.4125 10.5 11C10.5 10.5875 10.3531 10.2344 10.0594 9.94063C9.76563 9.64688 9.4125 9.5 9 9.5ZM9 14C8.5875 14 8.23438 14.1469 7.94063 14.4406C7.64687 14.7344 7.5 15.0875 7.5 15.5C7.5 15.9125 7.64687 16.2656 7.94063 16.5594C8.23438 16.8531 8.5875 17 9 17C9.4125 17 9.76563 16.8531 10.0594 16.5594C10.3531 16.2656 10.5 15.9125 10.5 15.5C10.5 15.0875 10.3531 14.7344 10.0594 14.4406C9.76563 14.1469 9.4125 14 9 14Z" fill="#0F172A"/>
+                </svg>
+            </button>
+        </div>
+
+        <div class="pet-profile">
+            <div class="user-avatar" style="width: 96px; height: 96px; border-radius: 10%; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #eee;">
+                <img src="/DoCaStaff/Icon/HoSoThuCung/1.png" alt="Avatar" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+            <div class="pet-header-info">
+                <div class="pet-title">
+                    <h2>Luna</h2>
+                    <span class="pet-id">Mã: PET-2021-104</span>
+                </div>
+                <p class="pet-subtitle">Golden Retriever • Cái • 2 tuổi</p>
+                <div class="pet-contact">
+                    <svg viewBox="0 0 16 16" fill="none">
+                        <path d="M8 8C7.5 8 7.05 7.8 6.7 7.45C6.35 7.1 6.15 6.65 6.15 6.15C6.15 5.65 6.35 5.2 6.7 4.85C7.05 4.5 7.5 4.3 8 4.3C8.5 4.3 8.95 4.5 9.3 4.85C9.65 5.2 9.85 5.65 9.85 6.15C9.85 6.65 9.65 7.1 9.3 7.45C8.95 7.8 8.5 8 8 8Z" fill="#64748B"/>
+                    </svg>
+                    <span>Sarah Jenkins</span>
+                    <svg viewBox="0 0 16 16" fill="none">
+                        <path d="M4 6.5C3.7 6.5 3.45 6.6 3.25 6.8C3.05 7 2.95 7.25 2.95 7.55C2.95 7.85 3.05 8.1 3.25 8.3C3.45 8.5 3.7 8.6 4 8.6C4.3 8.6 4.55 8.5 4.75 8.3C4.95 8.1 5.05 7.85 5.05 7.55C5.05 7.25 4.95 7 4.75 6.8C4.55 6.6 4.3 6.5 4 6.5Z" fill="#64748B"/>
+                    </svg>
+                    <span>+1(555) 012-3458</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel-tabs">
+            <button class="tab active">Tổng quan</button>
+            <button class="tab">Lịch sử chăm sóc</button>
+            <button class="tab">Ghi chú y tế</button>
+            <button class="tab">Báo hành & Tài liệu</button>
+        </div>
+
+        <div class="panel-content">
+            <div class="info-grid">
+                <div class="info-card">
+                    <h4>LẦN CHĂM SÓC CUỐI</h4>
+                    <div class="info-value">22/11/2023</div>
+                    <div class="info-label">28 ngày trước</div>
+                </div>
+
+                <div class="info-card">
+                    <h4>TIÊM CHỦNG</h4>
+                    <div class="info-value">Đã hoàn tất</div>
+                    <div class="info-label">Kế tiếp: 07/2024</div>
+                </div>
+
+                <div class="info-card">
+                    <h4>CÂN NẶNG</h4>
+                    <div class="info-value">28.4 kg</div>
+                    <div class="info-label">+0.3 kg từ tháng trước</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-header">
+                    <h3>Ghi chú y tế & Quan sát</h3>
+                    <a href="#" class="link-more">Thêm ghi chú</a>
+                </div>
+                <div class="note-item">
+                    <div class="note-date">22/11/2023 • BS. Anh Thomas</div>
+                    <p>Kiểm tra định kỳ trong tình trạng sức khỏe tốt. Tích trong da khỏe mạnh. Không có dấu hiệu bất thường hoặc điều bất thường. Chuyển sang dầu gội cho da nhạy cảm theo lời khuyên do dấu hiệu nhẹ đẻ động mười của hầu.</p>
+                </div>
+                <div class="note-item">
+                    <div class="note-date">15/11/2023 • BS. Tâm Nguyễn</div>
+                    <p>Kiển trạ xét nghiệm. Tất cả các môi chứng và thể (Ca), Cảrõi của động tới cảo sơ. Thư dụng sống và sẽ bệnh và sát họi cố.</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-header">
+                    <h3>Lịch sử chăm sóc</h3>
+                </div>
+                <p class="empty-text">Không có ghi chú y tế tại thời điểm này</p>
+            </div>
+
+            <div class="section">
+                <h3>Bảo hành & Số hữu</h3>
+                <div class="warranty-card">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2L4 6V12C4 16.5 7 20.5 12 22C17 20.5 20 16.5 20 12V6L12 2Z" fill="#10B981"/>
+                    </svg>
+                    <div class="warranty-info">
+                        <div class="warranty-title">Bảo hành tiêu chuẩn 2 năm</div>
+                        <div class="warranty-date">Hết hạn: 12/10/2025</div>
+                    </div>
+                </div>
+
+                <div class="document-list">
+                    <div class="document-item">
+                        <div class="doc-info">
+                            <span class="doc-label">Số hộp động</span>
+                            <span class="doc-value">HD-00221-Jenkins</span>
+                        </div>
+                    </div>
+                    <div class="document-item">
+                        <div class="doc-info">
+                            <span class="doc-label">Hả Microchip</span>
+                            <span class="doc-value">981020021014567</span>
+                        </div>
+                    </div>
+                    <div class="document-item">
+                        <div class="doc-info">
+                            <span class="doc-label">Nguồn gốc</span>
+                            <span class="doc-value">Trại Sunset Goldens, CA</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-download">
+                    <svg viewBox="0 0 20 20" fill="none">
+                        <path d="M10 13L6 9H8V5H12V9H14L10 13ZM4 15V17H16V15H4Z" fill="white"/>
+                    </svg>
+                    In hợp đồng
+                </button>
+            </div>
+        </div>
+    </aside>
+</body>
+</html>

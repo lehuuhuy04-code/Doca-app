@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đặt hàng thành công - DoCa</title>
+    <link rel="stylesheet" href="DatHangThanhCong.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="navbar" role="banner">
+      <a href="/" class="navbar__logo" aria-label="DoCa – Trang chủ">
+        <img
+          class="navbar__logo-icon"
+          src="icon/Header/Logo.png"
+          alt=""
+          width="48"
+          height="48"
+        />
+        <span class="navbar__logo-text">DoCa</span>
+      </a>
+      <nav class="navbar__nav" aria-label="Chính">
+        <a href="Home.html" class="navbar__link navbar__link">Trang chủ</a>
+        <a href="CuaHangThuCung.html" class="navbar__link--active">Cửa hàng</a>
+        <a href="DichVu.html" class="navbar__link">Dịch vụ</a>
+        <a href="Event.html" class="navbar__link">Sự kiện</a>
+        <a href="Blog.html" class="navbar__link">Blog</a>
+        <a href="LienHe.html" class="navbar__link">Liên hệ</a>
+      </nav>
+      <div class="navbar__actions">
+        <div class="navbar__search-wrap">
+          <svg
+            class="navbar__search-icon"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <path
+              d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"
+              fill="currentColor"
+            />
+          </svg>
+          <input
+            type="search"
+            class="navbar__search"
+            placeholder="Tìm kiếm"
+            aria-label="Tìm kiếm"
+          />
+        </div>
+        <button type="button" class="navbar__cart" aria-label="Giỏ hàng">
+          <img
+            src="icon/Header/Basket.svg"
+            alt="Giỏ hàng"
+            width="24"
+            height="24"
+            aria-hidden="true"
+          />
+        </button>
+        <button type="button" class="navbar__btn-login">Đăng nhập</button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="success-container">
+        <div class="success-card">
+          <!-- Success Icon -->
+          <div class="success-icon">
+            <svg viewBox="0 0 80 80" fill="none">
+              <circle cx="40" cy="40" r="40" fill="#FFF3E0" />
+              <circle cx="40" cy="40" r="28" fill="#FF9800" />
+              <path
+                d="M28 40L36 48L52 32"
+                stroke="white"
+                stroke-width="4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+
+          <!-- Success Title -->
+          <h1 class="success-title">Đặt hàng thành công!</h1>
+
+          <!-- Success Message -->
+          <p class="success-message">
+            Cảm ơn bạn đã mua sắm tại Petshop. Đơn hàng của bạn đã được tiếp
+            nhận và đang trong quá trình xử lý.
+          </p>
+
+          <!-- Order Details -->
+          <div class="order-details">
+            <div class="detail-row">
+              <span class="detail-label">MÃ ĐÔN HÀNG</span>
+              <div class="detail-value-wrap">
+                <span class="detail-value">#PET-123456</span>
+                <button class="copy-btn">
+                  <svg viewBox="0 0 16 16" fill="none">
+                    <rect
+                      x="5"
+                      y="5"
+                      width="9"
+                      height="9"
+                      rx="1"
+                      stroke="#64748B"
+                      stroke-width="1.5"
+                      fill="none"
+                    />
+                    <path
+                      d="M3 11V3C3 2.44772 3.44772 2 4 2H10"
+                      stroke="#64748B"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="detail-row">
+              <span class="detail-label">NGÀY ĐẶT</span>
+              <span class="detail-value">24 Tháng 5, 2024</span>
+            </div>
+
+            <div class="detail-row">
+              <span class="detail-label">TRẠNG THÁI</span>
+              <span class="status-badge">
+                <span class="status-dot"></span>
+                Đang chờ xác nhận
+              </span>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="action-buttons">
+            <a href="TheoDoiDonHang.html">
+              <button class="btn btn-primary">
+                <svg viewBox="0 0 20 20" fill="none">
+                  <path
+                    d="M10 18C14.4183 18 18 14.4183 18 10C18 5.58172 14.4183 2 10 2C5.58172 2 2 5.58172 2 10C2 14.4183 5.58172 18 10 18Z"
+                    stroke="white"
+                    stroke-width="1.5"
+                  />
+                  <path
+                    d="M10 6V10L13 13"
+                    stroke="white"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                  />
+                </svg>
+                Theo dõi đơn hàng
+              </button>
+            </a>
+            <button class="btn btn-secondary">
+              <svg viewBox="0 0 20 20" fill="none">
+                <path
+                  d="M9 2L7 7H13L11 2H9Z"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                />
+                <path
+                  d="M6 7H14L15 17H5L6 7Z"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                />
+              </svg>
+              Tiếp tục mua sắm
+            </button>
+          </div>
+
+          <!-- Footer Note -->
+          <p class="order-note">
+            Bạn nhận được email xác nhận đơn hàng đã được gửi đến địa chỉ email
+            bạn đã đăng ký trước đó khi đăng ký tài khoản. Vui lòng kiểm tra hộp
+            thư để biết thêm chi tiết về đơn hàng của mình tại
+            <a href="#">trang chủ của bạn</a>.
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+      <div class="footer__main">
+        <div class="footer__brand">
+          <div class="footer__logo-row">
+            <img
+              class="footer__logo-icon"
+              src="images/TrangChu/Logho-white-version 1.png"
+              alt=""
+              width="48"
+              height="48"
+            />
+            <span class="footer__logo-text">DoCa</span>
+          </div>
+          <p class="footer__brand-desc">
+            Chuỗi cửa hàng thú cưng cao cấp hàng đầu Việt Nam. Chúng tôi mang
+            lại sự an tâm tuyệt đối cho chủ nuôi.
+          </p>
+          <div class="social-icons">
+            <a href="#" class="social-icon">
+              <img
+                src="icon/Footer/Icon-14.svg"
+                alt="Facebook"
+                width="20"
+                height="20"
+              />
+            </a>
+            <a href="#" class="social-icon">
+              <img
+                src="icon/Footer/Icon-1.svg"
+                alt="Instagram"
+                width="20"
+                height="20"
+              />
+            </a>
+            <a href="#" class="social-icon">
+              <img
+                src="icon/Footer/Icon-10.svg"
+                alt="Youtube"
+                width="20"
+                height="20"
+              />
+            </a>
+          </div>
+        </div>
+
+        <div class="footer__links-group">
+          <h3 class="footer__links-title">Về chúng tôi</h3>
+          <nav class="footer__links">
+            <a href="/gioi-thieu" class="footer__link">Giới thiệu cửa hàng</a>
+            <a href="/bac-si" class="footer__link">Đội ngũ bác sĩ</a>
+            <a href="/tuyen-dung" class="footer__link">Tuyển dụng</a>
+            <a href="/tin-tuc" class="footer__link">Tin tức & Blog</a>
+          </nav>
+        </div>
+        <div class="footer__links-group">
+          <h3 class="footer__links-title">Chính sách</h3>
+          <nav class="footer__links">
+            <a href="/bao-hanh" class="footer__link">Chính sách bảo hành</a>
+            <a href="/van-chuyen" class="footer__link">Chính sách vận chuyển</a>
+            <a href="/doi-tra" class="footer__link">Đổi trả & Hoàn tiền</a>
+            <a href="/bao-mat" class="footer__link">Bảo mật thông tin</a>
+          </nav>
+        </div>
+        <div class="footer__links-group">
+          <h3 class="footer__links-title">Liên hệ</h3>
+          <div class="footer__links">
+            <div class="footer__contact-item">
+              <img
+                src="icon/Footer/Icon-4.svg "
+                alt="Địa chỉ"
+                width="16"
+                height="16"
+              />
+              <span class="footer__contact-text"
+                >123 Đường Thú Cưng, Quận 1, TP. Hồ Chí Minh</span
+              >
+            </div>
+            <div class="footer__contact-item">
+              <img
+                src="icon/Footer/Icon.svg"
+                alt="Địa chỉ"
+                width="16"
+                height="16"
+              />
+              <span class="footer__contact-text">1900 8888 (Tư vấn 24/7)</span>
+            </div>
+            <div class="footer__contact-item">
+              <img
+                src="icon/Footer/Icon (1).svg"
+                alt="Địa chỉ"
+                width="16"
+                height="16"
+              />
+              <a
+                href="mailto:contact@petshoppro.vn"
+                class="footer__link footer__contact-text"
+                >contact@petshoppro.vn</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p class="footer__copyright">
+          © 2024 Petshop Pro. All rights reserved. Designed with ❤️ for pets.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

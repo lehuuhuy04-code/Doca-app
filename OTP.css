@@ -1,0 +1,233 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Poppins:wght@600;700&display=swap");
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background-color: #f5f7fa;
+  color: #1a1a1a;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Header */
+header {
+  background-color: #ffffff;
+  box-shadow: 0px 4px 10px 0px rgba(0, 0, 0, 0.05);
+  height: 80px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  z-index: 10;
+}
+
+a {
+  text-decoration: none;
+}
+.header-content {
+  width: 100%;
+  max-width: 1440px;
+  padding: 16px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo-container {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.logo-icon {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.logo-text {
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 1.3;
+  color: #2e7d32;
+}
+
+.close-button {
+  width: 48px;
+  height: 48px;
+  border-radius: 24px;
+  background-color: #f5f7fa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: none;
+  outline: none;
+}
+
+.close-button svg {
+  width: 24px;
+  height: 24px;
+  fill: #666666;
+}
+
+/* Main Content */
+main {
+  
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 56px 0;
+}
+
+.otp-card {
+  width: 100%;
+  max-width: 500px;
+  background-color: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.05);
+  margin: 0 auto;
+  padding: 40px 32px; /* Đẩy lùi nội dung vào trong cho thoáng */
+  
+  /* TUYỆT ĐỐI KHÔNG CÓ THUỘC TÍNH height Ở ĐÂY */
+  height: auto; 
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.otp-card form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.otp-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px; 
+  margin-top: 24px;
+}
+
+
+.card-title {
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 1.3;
+  color: #1a1a1a;
+  text-align: center;
+  margin: 0;
+}
+
+.otp-inputs {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  width: 100%;
+}
+
+.otp-input {
+  width: 64px;
+  height: 64px;
+  border: 2px solid #e0e0e0;
+  border-radius: 4px;
+  text-align: center;
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  font-size: 32px;
+  color: #1a1a1a;
+  background-color: white;
+  outline: none;
+  padding: 0;
+}
+.otp-inputs {
+  max-width: 424px;
+}
+
+.otp-input:focus {
+  border-color: #ff9800;
+}
+
+.confirm-btn {
+  width: 424px; /* Matches width of input group */
+  height: 64px;
+  padding: 16px 0;
+  background-color: #ff9800;
+  color: white;
+  font-family: "Inter", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.confirm-btn:hover {
+  background-color: #f57c00;
+}
+
+.confirm-btn,
+.resend-text {
+  width: 100%;
+
+}
+
+.resend-text {
+  width: 424px; /* Align with button/inputs */
+  text-align: right;
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  color: #000000;
+  margin-top: -12px; /* Adjust for gap in parent vs visual spacing */
+}
+
+.resend-link {
+  color: #ff9800;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+/* Footer */
+footer {
+  background-color: #363636;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.footer-content {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.footer-text {
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  color: #ffffff;
+  padding: 0 4px;
+}
+
+.footer-dot {
+  width: 4px;
+  height: 4px;
+  background-color: white;
+  border-radius: 50%;
+}
