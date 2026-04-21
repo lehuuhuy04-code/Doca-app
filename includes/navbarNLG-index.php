@@ -17,7 +17,7 @@ $storePages = ['cuahangthucung.php', 'cuahangphukien.php'];
     </a>
     <nav class="navbar__nav" aria-label="Chính">
         <a href="index.php" class="navbar__link <?= ($currentPage == 'index.php') ? 'navbar__link--active' : '' ?>">Trang chủ</a>
-        <a href="../pages/CuaHangThuCung.php" class="navbar__link <?= (isset($storePages) && in_array($currentPage, $storePages)) ? 'navbar__link--active' : '' ?>">Cửa hàng</a>
+        <a href="pages/CuaHangThuCung.php" class="navbar__link <?= (isset($storePages) && in_array($currentPage, $storePages)) ? 'navbar__link--active' : '' ?>">Cửa hàng</a>
         <a href="pages/DichVu.php" class="navbar__link <?= ($currentPage == 'dichvu.php') ? 'navbar__link--active' : '' ?>">Dịch vụ</a>
         <a href="pages/SuKien.php" class="navbar__link <?= ($currentPage == 'SuKien.php') ? 'navbar__link--active' : '' ?>">Sự kiện</a>  
         <a href="pages/Blog.php" class="navbar__link <?= ($currentPage == 'blog.php') ? 'navbar__link--active' : '' ?>">Blog</a>
@@ -46,15 +46,15 @@ $storePages = ['cuahangthucung.php', 'cuahangphukien.php'];
             aria-label="Tìm kiếm"
         />
         </div>
-        <button type="button" class="navbar__cart" aria-label="Giỏ hàng">
-        <img
+        <div class="icon-button" onclick="checkAuthAndRedirect('pages/GioHangCuaBan.php')" style="cursor: pointer;">
+  <img
            src="assets/icon/Header/Basket.svg"
             alt="Giỏ hàng"
             width="24"
             height="24"
             aria-hidden="true"
         />
-        </button>
+</div>
         <a href="Login.php"
         ><button type="button" class="navbar__btn-login">
             Đăng nhập

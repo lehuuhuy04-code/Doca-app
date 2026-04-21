@@ -1,7 +1,33 @@
 <?php 
-  $page_title = "DoCa - Trang chủ";
-  $page_css = "../assets/css/LienHe.css";  
-  ?>
+session_start();
+require_once '../includes/db_connect.php';
+
+$success_msg = '';
+$error_msg = '';
+
+// XỬ LÝ KHI KHÁCH HÀNG BẤM GỬI LỜI NHẮN
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $hoVaTen = trim($_POST['hoVaTen'] ?? '');
+    $soDienThoai = trim($_POST['soDienThoai'] ?? '');
+    $noiDung = trim($_POST['noiDung'] ?? '');
+
+    if (!empty($hoVaTen) && !empty($soDienThoai) && !empty($noiDung)) {
+        try {
+            // Lưu vào bảng lienhe trong CSDL
+            $stmt = $pdo->prepare("INSERT INTO lienhe (hoVaTen, soDienThoai, noiDung) VALUES (?, ?, ?)");
+            $stmt->execute([$hoVaTen, $soDienThoai, $noiDung]);
+            $success_msg = "Cảm ơn bạn! Lời nhắn đã được gửi thành công. Đội ngũ DoCa sẽ liên hệ lại sớm nhất.";
+        } catch (PDOException $e) {
+            $error_msg = "Có lỗi hệ thống xảy ra, vui lòng thử lại sau.";
+        }
+    } else {
+        $error_msg = "Vui lòng điền đầy đủ Họ tên, Số điện thoại và Nội dung.";
+    }
+}
+
+$page_title = "DoCa - Liên hệ";
+$page_css = "../assets/css/LienHe.css";  
+?>
     <div class="page">
       <!-- Navbar (Global) -->
       <?php include '../includes/header.php'; ?> 
@@ -31,23 +57,37 @@
           <!-- Contact Form -->
           <div class="contact-form-card">
             <h3 class="card-title">Gửi lời nhắn</h3>
-            <form class="contact-form">
+            
+            <?php if($success_msg): ?>
+                <div style="background: #ecfdf5; color: #059669; padding: 12px; border-radius: 8px; margin-bottom: 20px; font-weight: 500; font-size: 14px;">
+                    ✅ <?= $success_msg ?>
+                </div>
+            <?php endif; ?>
+            <?php if($error_msg): ?>
+                <div style="background: #fef2f2; color: #dc2626; padding: 12px; border-radius: 8px; margin-bottom: 20px; font-weight: 500; font-size: 14px;">
+                    ⚠️ <?= $error_msg ?>
+                </div>
+            <?php endif; ?>
+
+            <form class="contact-form" method="POST" action="">
               <div class="form-row">
                 <div class="form-field">
-                  <label class="form-label">Họ và tên</label>
-                  <input type="text" class="form-input" placeholder="" />
+                  <label class="form-label">Họ và tên <span style="color:red">*</span></label>
+                  <input type="text" name="hoVaTen" class="form-input" placeholder="Vd: Nguyễn Văn A" required />
                 </div>
                 <div class="form-field">
-                  <label class="form-label">Số điện thoại</label>
-                  <input type="tel" class="form-input" placeholder="" />
+                  <label class="form-label">Số điện thoại <span style="color:red">*</span></label>
+                  <input type="tel" name="soDienThoai" class="form-input" placeholder="Vd: 0912345678" required />
                 </div>
               </div>
               <div class="form-field">
-                <label class="form-label">Nội dung tin nhắn</label>
+                <label class="form-label">Nội dung tin nhắn <span style="color:red">*</span></label>
                 <textarea
+                  name="noiDung"
                   class="form-textarea"
                   rows="5"
-                  placeholder=""
+                  placeholder="Bạn cần DoCa hỗ trợ vấn đề gì?"
+                  required
                 ></textarea>
               </div>
               <button type="submit" class="btn-submit">

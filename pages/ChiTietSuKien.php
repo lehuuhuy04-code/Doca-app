@@ -106,9 +106,12 @@ $page_css = "../assets/css/ChiTietSuKien.css";
             <div class="countdown-section">
                 <div class="countdown-header">
                     <span class="countdown-label"><?= $diff > 0 ? 'Thời gian còn lại' : 'Trạng thái sự kiện' ?></span>
-                    <button class="subscribe-btn" <?= $diff <= 0 ? 'style="background: #94A3B8; cursor: not-allowed;" disabled' : '' ?>>
+                    <div class="countdown-header">
+                    <span class="countdown-label"><?= $diff > 0 ? 'Thời gian còn lại' : 'Trạng thái sự kiện' ?></span>
+                    <button class="subscribe-btn" <?= $diff <= 0 ? 'style="background: #94A3B8; cursor: not-allowed;" disabled' : 'onclick="checkAuthAndRegister()"' ?>>
                         <?= $diff > 0 ? 'Đăng ký tham gia' : 'Đã kết thúc' ?>
                     </button>
+                </div>
                 </div>
                 
                 <?php if ($diff > 0): ?>
@@ -172,10 +175,16 @@ $page_css = "../assets/css/ChiTietSuKien.css";
             </div>
 
             <div class="pets-grid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;">
-                <?php foreach ($danhSachPets as $pet): ?>
-                <div class="pet-card" style="background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);">
+                <?php foreach ($danhSachPets as $pet): 
+                    // Xử lý ảnh: Chống gãy link
+                    $anh = !empty($pet['anhDaiDien']) ? $pet['anhDaiDien'] : '../assets/images/default-pet.png';
+                    if (strpos($anh, '../') !== 0 && strpos($anh, 'http') !== 0) {
+                        $anh = '../' . $anh;
+                    }
+                ?>
+                <div class="pet-card" onclick="window.location.href='ChiTietThuCungCuaHang.php?maThuCung=<?= $pet['maThuCung'] ?>'" style="background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); cursor: pointer; transition: transform 0.2s;">
                     <div class="pet-image-container" style="height: 240px; overflow: hidden;">
-                        <img src="<?= htmlspecialchars($pet['anhDaiDien'] ?? '../assets/images/default-pet.png') ?>" alt="<?= htmlspecialchars($pet['tenGiong']) ?>" class="pet-image" style="width: 100%; height: 100%; object-fit: cover;">
+                        <img src="<?= htmlspecialchars($anh) ?>" alt="<?= htmlspecialchars($pet['tenGiong']) ?>" class="pet-image" style="width: 100%; height: 100%; object-fit: cover;">
                     </div>
                     <div class="pet-info" style="padding: 16px;">
                         <h4 class="pet-name" style="margin: 0 0 8px 0; font-size: 18px; color: #1e293b;"><?= htmlspecialchars($pet['tenGiong']) ?></h4>
@@ -203,5 +212,17 @@ $page_css = "../assets/css/ChiTietSuKien.css";
 
     <?php include '../includes/footer.php'; ?>
     </div>
+    <script>
+        function checkAuthAndRegister() {
+            <?php if(isset($_SESSION['maNguoiDung'])): ?>
+                // Đã đăng nhập: Giả lập đăng ký thành công
+                alert('Đăng ký tham gia sự kiện thành công! Chúng tôi sẽ gửi vé điện tử qua Email của bạn.');
+            <?php else: ?>
+                // Chưa đăng nhập: Yêu cầu login
+                alert('Vui lòng đăng nhập để đăng ký tham gia sự kiện!');
+                window.location.href = '../Login.php';
+            <?php endif; ?>
+        }
+    </script>
 </body>
 </html>

@@ -1,5 +1,9 @@
 <?php
 require_once 'connect.php';
+require_once 'auth.php'; // 1. BỌC HỆ THỐNG PHÂN QUYỀN
+
+// 2. YÊU CẦU QUYỀN XEM TRANG ĐƠN HÀNG
+requirePermission('QL_DONHANG');
 
 // Cài đặt múi giờ
 date_default_timezone_set('Asia/Ho_Chi_Minh');
@@ -93,9 +97,7 @@ $result = $conn->query($sql_list);
 
       <main class="main-content" style="background-color: #f8fafc; height: 100vh; overflow-y: auto;">
         
-        <header class="header">
-            <div class="header-left"><h2 class="page-title">Quản lý đơn hàng</h2></div>
-        </header>
+        <?php include '../includes/header-admin.php'; ?>
 
         <div class="content-wrapper" style="padding: 32px 40px; box-sizing: border-box;">
             
@@ -218,10 +220,12 @@ $result = $conn->query($sql_list);
                       <td class="actions-col" style="padding: 20px 16px; text-align: center;">
                         <div class="action-buttons" style="display: flex; gap: 8px; justify-content: center;">
                           
+                          <?php if (hasPermission('QL_DONHANG', 'sua')): ?>
                           <button class="action-btn" style="border:none; background:none; cursor:pointer;" title="Cập nhật trạng thái"
                                   onclick="openUpdateOrderModal(<?= $row['maDonHang'] ?>, '<?= htmlspecialchars($row['maDonCode'] ?? '#ORD-'.$row['maDonHang']) ?>', '<?= $row['trangThaiDonHang'] ?>', '<?= $row['trangThaiThanhToan'] ?>')">
                             <svg viewBox="0 0 24 24" fill="none" style="width: 20px; height: 20px;"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25z" stroke="#f59e0b" stroke-width="2"/><path d="M20.71 5.63l-2.34-2.34a1 1 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83a1 1 0 000-1.41z" fill="#f59e0b"/></svg>
                           </button>
+                          <?php endif; ?>
                           
                           <button class="action-btn" style="border:none; background:none; cursor:pointer;" title="Xem chi tiết đơn"
                                   onclick="openViewOrderModal('<?= htmlspecialchars($row['maDonCode'] ?? '#ORD-'.$row['maDonHang']) ?>', '<?= htmlspecialchars(addslashes($row['tenNguoiNhan'])) ?>', '<?= htmlspecialchars($row['sdtNhan']) ?>', '<?= htmlspecialchars(addslashes($row['diaChiNhan'])) ?>', '<?= number_format($row['tongTien'], 0, ',', '.') ?>₫', '<?= htmlspecialchars($row['phuongThucThanhToan']) ?>', '<?= $row['trangThaiDonHang'] ?>', '<?= $row['trangThaiThanhToan'] ?>', '<?= date('d/m/Y H:i', strtotime($row['ngayDat'])) ?>')">

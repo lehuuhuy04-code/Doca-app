@@ -164,7 +164,7 @@ $danhSachGoiY = $stmtSuggest->fetchAll(PDO::FETCH_ASSOC);
                         <div class="store__grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;">
                             <?php if (count($danhSachSanPham) > 0): ?>
                                 <?php foreach ($danhSachSanPham as $sp): ?>
-                                    <?php $hinhAnh = !empty($sp['anhDaiDien']) ? $sp['anhDaiDien'] : '../assets/images/default-item.png'; ?>
+                                    <?php $hinhAnh = !empty($sp['anhDaiDien']) ? '../' . $sp['anhDaiDien'] : '../assets/images/default-item.png'; ?>
                                     <article class="store__card" style="background: #fff; border: 1px solid #f4efe6; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;">
                                         <div class="store__card-media" style="position: relative; height: 240px;">
                                             <?php if($sp['laNoiBat'] == 1): ?>
@@ -209,27 +209,7 @@ $danhSachGoiY = $stmtSuggest->fetchAll(PDO::FETCH_ASSOC);
                 </div>
             </form>
 
-            <?php if (count($danhSachGoiY) > 0): ?>
-            <section class="suggested" style="margin-top: 64px; border-top: 1px solid #cfe5e7; padding-top: 40px;">
-                <div class="suggested__header" style="margin-bottom: 24px;">
-                    <h2 class="suggested__title" style="font-size: 24px; font-weight: 800; color: #0d1a1b; margin: 0;">Gợi ý mua kèm</h2>              
-                </div>
-                <div class="suggested__grid" style="display: flex; gap: 24px; overflow-x: auto; padding-bottom: 16px;">
-                    <?php foreach ($danhSachGoiY as $gy): ?>
-                    <article class="suggested__card" style="min-width: 280px; display: flex; gap: 16px; align-items: center; background: #fff; padding: 16px; border-radius: 12px; border: 1px solid #f4efe6;">
-                        <img src="<?= htmlspecialchars($gy['anhDaiDien'] ?? '../assets/images/default-item.png') ?>" alt="" style="width: 80px; height: 80px; border-radius: 8px; object-fit: cover;" />
-                        <div class="suggested__info" style="display: flex; flex-direction: column; gap: 4px; flex: 1;">
-                            <h4 class="suggested__name" style="font-size: 14px; font-weight: 700; margin: 0; color: #0d1a1b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 150px;"><?= htmlspecialchars($gy['tenSanPham']) ?></h4>
-                            <span class="suggested__price" style="font-size: 14px; font-weight: 700; color: #ff9800;"><?= number_format($gy['giaGoc'], 0, ',', '.') ?>đ</span>
-                            <a href="ChiTietSanPham.php?id=<?= $gy['maSanPham'] ?>" style="text-decoration: none; margin-top: 4px;">
-                                <button type="button" style="font-size: 10px; font-weight: 700; padding: 6px 12px; background: transparent; border: 1px solid #ff9800; color: #ff9800; border-radius: 4px; cursor: pointer; text-transform: uppercase;">Chi tiết</button>
-                            </a>
-                        </div>
-                    </article>
-                    <?php endforeach; ?>
-                </div>
-            </section>
-            <?php endif; ?>
+            
         </section>
 
         <?php include '../includes/footer.php'; ?>

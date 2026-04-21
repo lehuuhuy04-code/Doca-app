@@ -1,136 +1,177 @@
 <?php 
-  $page_title = "DoCa - Trang chủ";
-  $page_css = "../assets/css/ChiTietThuCungCuaHang.css";  
-  ?>
-    <div class="page">
+session_start();
+require_once '../includes/db_connect.php'; 
+
+// 1. LẤY MÃ THÚ CƯNG TỪ URL (Bắt cả 'maThuCung' và 'id' để chống lỗi)
+$maThuCung = 0;
+if (isset($_GET['maThuCung'])) {
+    $maThuCung = (int)$_GET['maThuCung'];
+} elseif (isset($_GET['id'])) {
+    $maThuCung = (int)$_GET['id'];
+}
+
+if ($maThuCung == 0) {
+    echo "<script>alert('Không tìm thấy bé thú cưng này!'); window.location.href='CuaHangThuCung.php';</script>";
+    exit();
+}
+
+// 2. KÉO THÔNG TIN THÚ CƯNG
+$stmt = $pdo->prepare("SELECT * FROM thucung WHERE maThuCung = ?");
+$stmt->execute([$maThuCung]);
+$pet = $stmt->fetch(PDO::FETCH_ASSOC);
+
+if (!$pet) {
+    echo "<script>alert('Thú cưng không tồn tại hoặc đã bị bán!'); window.location.href='CuaHangThuCung.php';</script>";
+    exit();
+}
+
+// 3. KÉO ẢNH THÚ CƯNG
+$stmtImg = $pdo->prepare("SELECT duongDanAnh FROM anhthucung WHERE maThuCung = ? ORDER BY laAnhChinh DESC");
+$stmtImg->execute([$maThuCung]);
+$images = $stmtImg->fetchAll(PDO::FETCH_ASSOC);
+
+// 4. KÉO LỊCH SỬ TIÊM PHÒNG
+$stmtVac = $pdo->prepare("SELECT * FROM lichsutiemphong WHERE maThuCung = ? ORDER BY ngayTiem ASC");
+$stmtVac->execute([$maThuCung]);
+$vaccines = $stmtVac->fetchAll(PDO::FETCH_ASSOC);
+
+// 5. XỬ LÝ KHI BẤM NÚT "MUA NGAY" HOẶC "THÊM VÀO GIỎ"
+if ($_SERVER['REQUEST_METHOD'] == 'POST' && (isset($_POST['add_to_cart']) || isset($_POST['buy_now']))) {
+    // Chặn luồng nếu chưa đăng nhập (Bảo mật 2 lớp)
+    if (!isset($_SESSION['maNguoiDung'])) {
+        echo "<script>alert('Vui lòng đăng nhập để thực hiện!'); window.location.href='../Login.php';</script>";
+        exit();
+    }
+
+    $idUser = $_SESSION['maNguoiDung'];
+
+    // Lấy hoặc tạo Giỏ hàng
+    $stmtGio = $pdo->prepare("SELECT maGioHang FROM giohang WHERE maNguoiDung = ?");
+    $stmtGio->execute([$idUser]);
+    $maGio = $stmtGio->fetchColumn();
+
+    if (!$maGio) {
+        $pdo->prepare("INSERT INTO giohang(maNguoiDung) VALUES(?)")->execute([$idUser]);
+        $maGio = $pdo->lastInsertId();
+    }
+
+    // Kiểm tra xem bé thú cưng này đã trong giỏ chưa (Thú cưng chỉ mua SL 1)
+    $stmtCheck = $pdo->prepare("SELECT maChiTietGio FROM chitietgiohang WHERE maGioHang = ? AND maThuCung = ?");
+    $stmtCheck->execute([$maGio, $maThuCung]);
+    $existItem = $stmtCheck->fetchColumn();
+
+    $maChiTietGio = $existItem;
+    if (!$existItem) {
+        // Nếu chưa có thì thêm vào
+        $pdo->prepare("INSERT INTO chitietgiohang(maGioHang, maThuCung, soLuong) VALUES(?, ?, 1)")->execute([$maGio, $maThuCung]);
+        $maChiTietGio = $pdo->lastInsertId();
+    }
+
+    // LOGIC PHÂN NHÁNH MUA NGAY vs THÊM VÀO GIỎ
+    if (isset($_POST['buy_now'])) {
+        // Tự động tạo một form ngầm và submit nó sang trang Thanh Toán
+        echo "<form id='checkoutForm' method='POST' action='ThanhToanDonHang.php'>
+                <input type='hidden' name='selected_items' value='$maChiTietGio'>
+              </form>
+              <script>document.getElementById('checkoutForm').submit();</script>";
+        exit();
+    } else {
+        echo "<script>alert('Đã đón bé vào giỏ hàng!'); window.location.href='GioHangCuaBan.php';</script>";
+        exit();
+    }
+}
+
+$page_title = htmlspecialchars($pet['tenGiong']) . " - DoCa";
+$page_css = "../assets/css/ChiTietThuCungCuaHang.css";  
+?>
+
+<div class="page">
       <!-- Navbar (Global) -->
       <?php include '../includes/header.php'; ?> 
       <?php include '../includes/navbar.php'; ?>
     <!-- Main Content -->
     <main class="main-content">
-      <!-- Breadcrumb -->
-      <nav class="breadcrumb">
-        <a href="#">Trang chủ</a>
-        <span>/</span>
-        <a href="#">Cửa hàng</a>
-        <span>/</span>
-        <span class="current">Golden Retriever Thuần Chủng (Premium Line)</span>
-      </nav>
+      
 
       <!-- Product Section -->
       <section class="product-section">
-        <!-- Product Gallery -->
         <div class="product-gallery">
           <div class="main-image">
-            <img
-              src="../assets/icon/ChiTietThuCung/5.png"
-              alt="Golden Retriever Puppy"
-            />
+            <?php 
+              $mainImg = !empty($images) ? $images[0]['duongDanAnh'] : 'assets/images/default-pet.png';
+              $mainImgSrc = (strpos($mainImg, '../') === 0 || strpos($mainImg, 'http') === 0) ? $mainImg : '../' . $mainImg;
+            ?>
+            <img src="<?= htmlspecialchars($mainImgSrc) ?>" alt="<?= htmlspecialchars($pet['tenGiong']) ?>" />
           </div>
           <div class="thumbnail-list">
-            <div class="thumbnail active">
-              <img
-                src="../assets/icon/ChiTietThuCung/3.png"
-                alt="Thumbnail 1"
-              />
+            <?php foreach($images as $index => $img): if($index > 3) break; 
+                $src = (strpos($img['duongDanAnh'], '../') === 0 || strpos($img['duongDanAnh'], 'http') === 0) ? $img['duongDanAnh'] : '../' . $img['duongDanAnh'];
+            ?>
+            <div class="thumbnail <?= $index == 0 ? 'active' : '' ?>">
+              <img src="<?= htmlspecialchars($src) ?>" alt="Thumbnail <?= $index ?>" />
             </div>
-            <div class="thumbnail">
-              <img
-                src="../assets/icon/ChiTietThuCung/2.png"
-                alt="Thumbnail 2"
-              />
-            </div>
-            <div class="thumbnail">
-              <img
-                src="../assets/icon/ChiTietThuCung/1.png"
-                alt="Thumbnail 3"
-              />
-            </div>
-            <div class="thumbnail more">
-              <img
-                src="../assets/icon/ChiTietThuCung/4.png"
-                alt="Thumbnail 4"
-              />
-              <div class="overlay">+5</div>
-            </div>
+            <?php endforeach; ?>
           </div>
         </div>
 
-        <!-- Product Info -->
         <div class="product-info">
           <div class="product-header">
             <h1 class="product-title">
-              Golden Retriever Thuần<br />Chủng (Premium Line)
+              <?= htmlspecialchars($pet['tenGiong']) ?>
             </h1>
-            <p class="product-sku">Mã định danh: <span>GR-2024-089</span></p>
+            <p class="product-sku">Mã định danh: <span><?= htmlspecialchars($pet['sku']) ?></span></p>
           </div>
 
           <div class="product-rating">
             <div class="stars">
-              <span class="star filled">★</span>
-              <span class="star filled">★</span>
-              <span class="star filled">★</span>
-              <span class="star filled">★</span>
-              <span class="star half">★</span>
+              <span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span>
             </div>
-            <span class="rating-count">4.8 (127 đánh giá)</span>
+            <span class="rating-count">5.0 (<?= $pet['luotYeuThich'] ?> lượt thích)</span>
           </div>
 
           <div class="product-price">
-            <span class="current-price">25.000.000₫</span>
-            <span class="original-price">28.500.000₫</span>
-            <p class="savings">Tiết kiệm 3.500.000₫ (Ưu đãi tháng này)</p>
+            <span class="current-price"><?= number_format($pet['giaGoc'], 0, ',', '.') ?>₫</span>
+            <?php if (!empty($pet['giaCu']) && $pet['giaCu'] > $pet['giaGoc']): ?>
+                <span class="original-price"><?= number_format($pet['giaCu'], 0, ',', '.') ?>₫</span>
+                <p class="savings">Tiết kiệm <?= number_format($pet['giaCu'] - $pet['giaGoc'], 0, ',', '.') ?>₫ (Ưu đãi tháng này)</p>
+            <?php endif; ?>
           </div>
 
-          <div class="product-actions">
-            <button class="btn-buy">
-              <img src="../assets/icon/ChiTietThuCung/Icon-5.svg" alt="">
-              Mua ngay
-            </button>
-            <button class="btn-cart">
-              <img src="../assets/icon/Header/Basket.svg" alt="">
-              Giỏ hàng
-            </button>
-          </div>          
+          <form method="POST" action="">
+              <div class="product-actions">
+                <?php if(isset($_SESSION['maNguoiDung'])): ?>
+                    <button type="submit" name="buy_now" class="btn-buy">
+                      <img src="../assets/icon/ChiTietThuCung/Icon-5.svg" alt=""> Mua ngay
+                    </button>
+                    <button type="submit" name="add_to_cart" class="btn-cart">
+                      <img src="../assets/icon/Header/Basket.svg" alt=""> Giỏ hàng
+                    </button>
+                <?php else: ?>
+                    <button type="button" onclick="alert('Vui lòng đăng nhập để đón bé!'); window.location.href='../Login.php';" class="btn-buy">
+                      <img src="../assets/icon/ChiTietThuCung/Icon-5.svg" alt=""> Mua ngay
+                    </button>
+                    <button type="button" onclick="alert('Vui lòng đăng nhập để đón bé!'); window.location.href='../Login.php';" class="btn-cart">
+                      <img src="../assets/icon/Header/Basket.svg" alt=""> Giỏ hàng
+                    </button>
+                <?php endif; ?>
+              </div>
+          </form>
 
-          <!-- Additional Info -->
           <div class="additional-info">
             <div class="warranty-info">
-          <svg width="20" height="24" viewBox="0 0 20 24" fill="none">
-            <path
-              d="M9.125 9.04167L13.8333 13.75L12.6458 14.9375L9.125 11.4167L7.375 13.1667L6.1875 11.9792L9.125 9.04167ZM10 3.66667C8.06944 4.15278 6.47569 5.26042 5.21875 6.98958C3.96181 8.71875 3.33333 10.6389 3.33333 12.75V17.8333L10 20.3333L16.6667 17.8333V12.75C16.6667 10.6389 16.0382 8.71875 14.7813 6.98958C13.5243 5.26042 11.9306 4.15278 10 3.66667ZM10 5.41667C11.4444 5.875 12.6389 6.79167 13.5833 8.16667C14.5278 9.54167 15 11.0694 15 12.75V16.6875L10 18.5625L5 16.6875V12.75C5 11.0694 5.47222 9.54167 6.41667 8.16667C7.36111 6.79167 8.55556 5.875 10 5.41667Z"
-              fill="#1193D4"
-            />
-          </svg>
-          <div class="warranty-text">
-            <h3>Bảo hành sức khỏe 365 ngày</h3>
-            <p>
-              Cam kết thuần chủng 100%, bảo hành 2 bệnh nguy hiểm (Care, Parvo)
-              và lỗi di truyền.
-            </p>
+              <svg width="20" height="24" viewBox="0 0 20 24" fill="none"><path d="M9.125 9.04167L13.8333 13.75L12.6458 14.9375L9.125 11.4167L7.375 13.1667L6.1875 11.9792L9.125 9.04167ZM10 3.66667C8.06944 4.15278 6.47569 5.26042 5.21875 6.98958C3.96181 8.71875 3.33333 10.6389 3.33333 12.75V17.8333L10 20.3333L16.6667 17.8333V12.75C16.6667 10.6389 16.0382 8.71875 14.7813 6.98958C13.5243 5.26042 11.9306 4.15278 10 3.66667ZM10 5.41667C11.4444 5.875 12.6389 6.79167 13.5833 8.16667C14.5278 9.54167 15 11.0694 15 12.75V16.6875L10 18.5625L5 16.6875V12.75C5 11.0694 5.47222 9.54167 6.41667 8.16667C7.36111 6.79167 8.55556 5.875 10 5.41667Z" fill="#1193D4" /></svg>
+              <div class="warranty-text">
+                <h3>Bảo hành sức khỏe 365 ngày</h3>
+                <p>Cam kết thuần chủng 100%, bảo hành 2 bệnh nguy hiểm (Care, Parvo) và lỗi di truyền.</p>
+              </div>
+            </div>
+            <div class="document-actions">
+              <button class="btn-download">
+                <svg width="20" height="24" viewBox="0 0 20 24" fill="none"><path d="..." fill="#475569"/></svg>
+                Tải hồ sơ PDF
+              </button>
+            </div>
           </div>
-        </div>
-
-        <div class="document-actions">
-          <button class="btn-download">
-            <svg width="20" height="24" viewBox="0 0 20 24" fill="none">
-              <path
-                d="M7.5 11.5833H8.33333V13.25H9.16667C9.40278 13.25 9.6007 13.3299 9.76042 13.4896C9.92014 13.6493 10 13.8472 10 14.0833V14.9167C10 15.1528 9.92014 15.3507 9.76042 15.5104C9.6007 15.6701 9.40278 15.75 9.16667 15.75H7.5V11.5833ZM8.33333 14.0833V14.9167H9.16667V14.0833H8.33333ZM10.8333 11.5833H12.5C12.7361 11.5833 12.934 11.6632 13.0938 11.8229C13.2535 11.9826 13.3333 12.1806 13.3333 12.4167V14.9167C13.3333 15.1528 13.2535 15.3507 13.0938 15.5104C12.934 15.6701 12.7361 15.75 12.5 15.75H10.8333V11.5833ZM11.6667 12.4167V14.9167H12.5V12.4167H11.6667ZM14.1667 11.5833H15V13.25H15.8333V14.0833H15V14.9167H15.8333V15.75H14.1667V11.5833ZM6.66667 7C6.20833 7 5.81597 7.16319 5.48958 7.48958C5.16319 7.81597 5 8.20833 5 8.66667V18.6667C5 19.125 5.16319 19.5174 5.48958 19.8438C5.81597 20.1701 6.20833 20.3333 6.66667 20.3333H16.6667C17.125 20.3333 17.5174 20.1701 17.8438 19.8438C18.1701 19.5174 18.3333 19.125 18.3333 18.6667V8.66667C18.3333 8.20833 18.1701 7.81597 17.8438 7.48958C17.5174 7.16319 17.125 7 16.6667 7H6.66667ZM6.66667 8.66667H16.6667V18.6667H6.66667V8.66667ZM3.33333 3.66667C2.875 3.66667 2.48264 3.82986 2.15625 4.15625C1.82986 4.48264 1.66667 4.875 1.66667 5.33333V17H3.33333V5.33333H15V3.66667H3.33333Z"
-                fill="#475569"
-              />
-            </svg>
-            Tải hồ sơ PDF
-          </button>
-          <button class="btn-share">
-            <svg width="20" height="24" viewBox="0 0 20 24" fill="none">
-              <path
-                d="M14.1667 3.66667C13.4722 3.66667 12.8819 3.90972 12.3958 4.39583C11.9097 4.88194 11.6667 5.47222 11.6667 6.16667C11.6667 6.25 11.6875 6.44444 11.7292 6.75L5.875 10.1667C5.65278 9.95833 5.39583 9.79514 5.10417 9.67708C4.8125 9.55903 4.5 9.5 4.16667 9.5C3.47222 9.5 2.88194 9.74306 2.39583 10.2292C1.90972 10.7153 1.66667 11.3056 1.66667 12C1.66667 12.6944 1.90972 13.2847 2.39583 13.7708C2.88194 14.2569 3.47222 14.5 4.16667 14.5C4.5 14.5 4.8125 14.441 5.10417 14.3229C5.39583 14.2049 5.65278 14.0417 5.875 13.8333L11.7292 17.25C11.7014 17.3472 11.684 17.441 11.6771 17.5313C11.6701 17.6215 11.6667 17.7222 11.6667 17.8333C11.6667 18.5278 11.9097 19.1181 12.3958 19.6042C12.8819 20.0903 13.4722 20.3333 14.1667 20.3333C14.8611 20.3333 15.4514 20.0903 15.9375 19.6042C16.4236 19.1181 16.6667 18.5278 16.6667 17.8333C16.6667 17.1389 16.4236 16.5486 15.9375 16.0625C15.4514 15.5764 14.8611 15.3333 14.1667 15.3333C13.8333 15.3333 13.5208 15.3924 13.2292 15.5104C12.9375 15.6285 12.6806 15.7917 12.4583 16L6.60417 12.5833C6.63194 12.4861 6.64931 12.3924 6.65625 12.3021C6.66319 12.2118 6.66667 12.1111 6.66667 12C6.66667 11.8889 6.66319 11.7882 6.65625 11.6979C6.64931 11.6076 6.63194 11.5139 6.60417 11.4167L12.4583 8C12.6806 8.20833 12.9375 8.37153 13.2292 8.48958C13.5208 8.60764 13.8333 8.66667 14.1667 8.66667C14.8611 8.66667 15.4514 8.42361 15.9375 7.9375C16.4236 7.45139 16.6667 6.86111 16.6667 6.16667C16.6667 5.47222 16.4236 4.88194 15.9375 4.39583C15.4514 3.90972 14.8611 3.66667 14.1667 3.66667Z"
-                fill="#475569"
-              />
-            </svg>
-            Chia sẻ
-          </button>
-        </div>
         </div>
       </section>
 
@@ -138,92 +179,57 @@
       <div class="pet-info-section">
         <div class="info-cards">
           <div class="info-card">
-            <div class="info-icon">
-              <svg width="20" height="24" viewBox="0 0 20 24" fill="none">
-                <path
-                  d="M3.33333 3.66667C3.09722 3.66667 2.89931 3.74653 2.73958 3.90625C2.57986 4.06597 2.5 4.26389 2.5 4.5V8.66667C2.5 9.125 2.66319 9.51736 2.98958 9.84375C3.31597 10.1701 3.70833 10.3333 4.16667 10.3333V13.6667C4.16667 14.125 4.32986 14.5174 4.65625 14.8438C4.98264 15.1701 5.375 15.3333 5.83333 15.3333H9.16667V16.5417C8.91667 16.7083 8.71528 16.9097 8.5625 17.1458C8.40972 17.3819 8.33333 17.6667 8.33333 18C8.33333 18.2083 8.375 18.4132 8.45833 18.6146C8.54167 18.816 8.66667 19 8.83333 19.1667L10 20.3333L11.1667 19.1667C11.3333 19 11.4583 18.816 11.5417 18.6146C11.625 18.4132 11.6667 18.2083 11.6667 18C11.6667 17.6667 11.5903 17.3819 11.4375 17.1458C11.2847 16.9097 11.0833 16.7083 10.8333 16.5417V15.3333H14.1667C14.625 15.3333 15.0174 15.1701 15.3438 14.8438C15.6701 14.5174 15.8333 14.125 15.8333 13.6667V10.3333C16.2917 10.3333 16.684 10.1701 17.0104 9.84375C17.3368 9.51736 17.5 9.125 17.5 8.66667V4.5C17.5 4.26389 17.4201 4.06597 17.2604 3.90625C17.1007 3.74653 16.9028 3.66667 16.6667 3.66667H3.33333ZM5.83333 10.3333H14.1667V13.6667H5.83333V10.3333ZM4.16667 5.33333H15.8333V8.66667H4.16667V5.33333Z"
-                  fill="#ff9800"
-                />
-              </svg>
-            </div>
+            <div class="info-icon"><svg width="20" height="24" viewBox="0 0 20 24" fill="none"><path d="M3.33333 3.66667C3.09722 3.66667 2.89931 3.74653 2.73958 3.90625C2.57986 4.06597 2.5 4.26389 2.5 4.5V8.66667C2.5 9.125 2.66319 9.51736 2.98958 9.84375C3.31597 10.1701 3.70833 10.3333 4.16667 10.3333V13.6667C4.16667 14.125 4.32986 14.5174 4.65625 14.8438C4.98264 15.1701 5.375 15.3333 5.83333 15.3333H9.16667V16.5417C8.91667 16.7083 8.71528 16.9097 8.5625 17.1458C8.40972 17.3819 8.33333 17.6667 8.33333 18C8.33333 18.2083 8.375 18.4132 8.45833 18.6146C8.54167 18.816 8.66667 19 8.83333 19.1667L10 20.3333L11.1667 19.1667C11.3333 19 11.4583 18.816 11.5417 18.6146C11.625 18.4132 11.6667 18.2083 11.6667 18C11.6667 17.6667 11.5903 17.3819 11.4375 17.1458C11.2847 16.9097 11.0833 16.7083 10.8333 16.5417V15.3333H14.1667C14.625 15.3333 15.0174 15.1701 15.3438 14.8438C15.6701 14.5174 15.8333 14.125 15.8333 13.6667V10.3333C16.2917 10.3333 16.684 10.1701 17.0104 9.84375C17.3368 9.51736 17.5 9.125 17.5 8.66667V4.5C17.5 4.26389 17.4201 4.06597 17.2604 3.90625C17.1007 3.74653 16.9028 3.66667 16.6667 3.66667H3.33333ZM5.83333 10.3333H14.1667V13.6667H5.83333V10.3333ZM4.16667 5.33333H15.8333V8.66667H4.16667V5.33333Z" fill="#ff9800" /></svg></div>
             <div class="info-content">
               <p class="info-label">Ngày sinh</p>
-              <p class="info-value">15/10/2023</p>
+              <p class="info-value"><?= date('d/m/Y', strtotime($pet['ngaySinh'])) ?></p>
             </div>
           </div>
-
           <div class="info-card">
-            <div class="info-icon">
-              <svg width="20" height="24" viewBox="0 0 20 24" fill="none">
-                <path
-                  d="M5.83333 3.66667V11.2917C5.125 11.4861 4.53125 11.875 4.05208 12.4583C3.57292 13.0417 3.33333 13.7222 3.33333 14.5V20.3333H5V14.5H5.83333V20.3333H7.5V14.5H8.33333V20.3333H10V14.5C10 13.7222 9.76042 13.0417 9.28125 12.4583C8.80208 11.875 8.20833 11.4861 7.5 11.2917V3.66667H5.83333ZM14.1667 3.66667V10.3333H11.6667V16.1667C11.6667 17.3194 12.0729 18.3021 12.8854 19.1146C13.6979 19.9271 14.6806 20.3333 15.8333 20.3333V3.66667H14.1667Z"
-                  fill="#ff9800"
-                />
-              </svg>
-            </div>
+            <div class="info-icon"><svg width="20" height="24" viewBox="0 0 20 24" fill="none"><path d="M5.83333 3.66667V11.2917C5.125 11.4861 4.53125 11.875 4.05208 12.4583C3.57292 13.0417 3.33333 13.7222 3.33333 14.5V20.3333H5V14.5H5.83333V20.3333H7.5V14.5H8.33333V20.3333H10V14.5C10 13.7222 9.76042 13.0417 9.28125 12.4583C8.80208 11.875 8.20833 11.4861 7.5 11.2917V3.66667H5.83333ZM14.1667 3.66667V10.3333H11.6667V16.1667C11.6667 17.3194 12.0729 18.3021 12.8854 19.1146C13.6979 19.9271 14.6806 20.3333 15.8333 20.3333V3.66667H14.1667Z" fill="#ff9800" /></svg></div>
             <div class="info-content">
               <p class="info-label">Cân nặng</p>
-              <p class="info-value">8.5 kg</p>
+              <p class="info-value"><?= htmlspecialchars($pet['canNang']) ?> kg</p>
             </div>
           </div>
-
           <div class="info-card">
-            <div class="info-icon">
-              <svg width="20" height="24" viewBox="0 0 20 24" fill="none">
-                <path
-                  d="M4.16667 4.5V18.6667H11.6667L12 17H16.6667V8.66667H10.8333L10.5 10.3333H5.83333V4.5H4.16667ZM12.2083 10.3333H15V15.3333H10.625L10.2917 17H5.83333V12H11.875L12.2083 10.3333Z"
-                  fill="#ff9800"
-                />
-              </svg>
-            </div>
+            <div class="info-icon"><svg width="20" height="24" viewBox="0 0 20 24" fill="none"><path d="M4.16667 4.5V18.6667H11.6667L12 17H16.6667V8.66667H10.8333L10.5 10.3333H5.83333V4.5H4.16667ZM12.2083 10.3333H15V15.3333H10.625L10.2917 17H5.83333V12H11.875L12.2083 10.3333Z" fill="#ff9800" /></svg></div>
             <div class="info-content">
               <p class="info-label">Nguồn gốc</p>
-              <p class="info-value">Thái Lan (VKA)</p>
+              <p class="info-value"><?= htmlspecialchars($pet['nguonGoc']) ?></p>
             </div>
           </div>
-
           <div class="info-card">
-            <div class="info-icon">
-              <svg width="20" height="24" viewBox="0 0 20 24" fill="none">
-                <path
-                  d="M9 4.25L7.9125 5.225C6.65 6.3625 5.60625 7.34375 4.78125 8.16875C3.95625 8.99375 3.3 9.73437 2.8125 10.3906C2.325 11.0469 1.98437 11.65 1.79062 12.2C1.59687 12.75 1.5 13.3125 1.5 13.8875C1.5 15.0625 1.89375 16.0437 2.68125 16.8313C3.46875 17.6188 4.45 18.0125 5.625 18.0125C6.275 18.0125 6.89375 17.875 7.48125 17.6C8.06875 17.325 8.575 16.9375 9 16.4375C9.425 16.9375 9.93125 17.325 10.5188 17.6C11.1063 17.875 11.725 18.0125 12.375 18.0125C13.55 18.0125 14.5313 17.6188 15.3188 16.8313C16.1063 16.0437 16.5 15.0625 16.5 13.8875C16.5 13.3125 16.4031 12.75 16.2094 12.2C16.0156 11.65 15.675 11.0469 15.1875 10.3906C14.7 9.73437 14.0438 8.99375 13.2188 8.16875C12.3938 7.34375 11.35 6.3625 10.0875 5.225L9 4.25Z"
-                  fill="#ff9800"
-                />
-              </svg>
-            </div>
+            <div class="info-icon"><svg width="20" height="24" viewBox="0 0 20 24" fill="none"><path d="M9 4.25L7.9125 5.225C6.65 6.3625 5.60625 7.34375 4.78125 8.16875C3.95625 8.99375 3.3 9.73437 2.8125 10.3906C2.325 11.0469 1.98437 11.65 1.79062 12.2C1.59687 12.75 1.5 13.3125 1.5 13.8875C1.5 15.0625 1.89375 16.0437 2.68125 16.8313C3.46875 17.6188 4.45 18.0125 5.625 18.0125C6.275 18.0125 6.89375 17.875 7.48125 17.6C8.06875 17.325 8.575 16.9375 9 16.4375C9.425 16.9375 9.93125 17.325 10.5188 17.6C11.1063 17.875 11.725 18.0125 12.375 18.0125C13.55 18.0125 14.5313 17.6188 15.3188 16.8313C16.1063 16.0437 16.5 15.0625 16.5 13.8875C16.5 13.3125 16.4031 12.75 16.2094 12.2C16.0156 11.65 15.675 11.0469 15.1875 10.3906C14.7 9.73437 14.0438 8.99375 13.2188 8.16875C12.3938 7.34375 11.35 6.3625 10.0875 5.225L9 4.25Z" fill="#ff9800" /></svg></div>
             <div class="info-content">
               <p class="info-label">Tính cách</p>
-              <p class="info-value">Năng động, Hiền</p>
+              <p class="info-value"><?= htmlspecialchars($pet['tinhCach']) ?></p>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Product Details Tabs -->
       <section class="product-details">
         <div class="tabs">
           <button class="tab active">Thông tin chi tiết</button>
-
         </div>
 
         <div class="tab-content">
           <h3>Mô tả</h3>
-          <p>
-            Golden Retriever là giống chó có nguồn gốc từ Scotland, nổi tiếng
-            với bộ lông vàng óng ánh và tính cách thân thiện. Chúng rất thông
-            minh, dễ huấn luyện và là người bạn tuyệt vời cho gia đình.
-          </p>
+          <p><?= nl2br(htmlspecialchars($pet['moTa'])) ?></p>
 
           <h4>Đặc điểm nổi bật:</h4>
           <ul>
-            <li>Giống chó thuần chủng, có giấy tờ VKA đầy đủ</li>
-            <li>Tính cách hiền lành, thân thiện với trẻ em</li>
-            <li>Dễ huấn luyện, thông minh</li>
-            <li>Sức khỏe tốt, đã tiêm phòng đầy đủ</li>
-            <li>Bảo hành sức khỏe 30 ngày</li>
+            <li>Giống loài thuần chủng, được tiêm phòng kỹ lưỡng.</li>
+            <li>Tính cách <?= mb_strtolower($pet['tinhCach'], 'UTF-8') ?>, phù hợp với nhiều môi trường sống.</li>
+            <li>Nguồn gốc từ <?= htmlspecialchars($pet['nguonGoc']) ?>.</li>
+            <li>Sức khỏe tốt, bảo hành sức khỏe 365 ngày.</li>
           </ul>
 
           <h4>Bảng giá tiêm phòng:</h4>
+          <?php if(empty($vaccines)): ?>
+             <p>Chưa có dữ liệu tiêm phòng cho bé này.</p>
+          <?php else: ?>
           <table class="info-table">
             <thead>
               <tr>
@@ -233,97 +239,92 @@
               </tr>
             </thead>
             <tbody>
+              <?php foreach($vaccines as $vac): ?>
               <tr>
-                <td>15/10/2024</td>
-                <td>Nobivac 5 in 1</td>
-                <td>Mũi đầu</td>
+                <td><?= date('d/m/Y', strtotime($vac['ngayTiem'])) ?></td>
+                <td><?= htmlspecialchars($vac['tenVacXin']) ?></td>
+                <td><?= htmlspecialchars($vac['ghiChu']) ?></td>
               </tr>
-              <tr>
-                <td>05/11/2024</td>
-                <td>Nobivac 5 in 1</td>
-                <td>Mũi 2</td>
-              </tr>
-              <tr>
-                <td>25/11/2024</td>
-                <td>Nobivac Rabies</td>
-                <td>Dại</td>
-              </tr>
+              <?php endforeach; ?>
             </tbody>
           </table>
+          <?php endif; ?>
         </div>
       </section>
 
       <!-- Related Products -->
+       <?php
+          // Lấy 4 thú cưng cùng loại (Chó/Mèo), trừ bé hiện tại ra
+          $stmtRelated = $pdo->prepare("
+              SELECT tc.maThuCung, tc.tenGiong, tc.giaGoc, tc.loai, tc.laNoiBat,
+                     (SELECT duongDanAnh FROM anhthucung atc WHERE atc.maThuCung = tc.maThuCung AND atc.laAnhChinh = 1 LIMIT 1) AS anhDaiDien
+              FROM thucung tc
+              WHERE tc.loai = ? AND tc.maThuCung != ? AND tc.trangThai = 'Sẵn sàng'
+              ORDER BY tc.maThuCung DESC
+              LIMIT 4
+          ");
+          $stmtRelated->execute([$pet['loai'], $maThuCung]);
+          $relatedPets = $stmtRelated->fetchAll(PDO::FETCH_ASSOC);
+
+          // Nếu cùng loại không đủ 4 bé, lấy thêm các bé khác đắp vào
+          if (count($relatedPets) < 4) {
+              $limitExtra = 4 - count($relatedPets);
+              $excludeIds = [$maThuCung];
+              foreach ($relatedPets as $rp) $excludeIds[] = $rp['maThuCung'];
+              $inClause = implode(',', $excludeIds);
+              
+              $stmtExtra = $pdo->prepare("
+                  SELECT tc.maThuCung, tc.tenGiong, tc.giaGoc, tc.loai, tc.laNoiBat,
+                         (SELECT duongDanAnh FROM anhthucung atc WHERE atc.maThuCung = tc.maThuCung AND atc.laAnhChinh = 1 LIMIT 1) AS anhDaiDien
+                  FROM thucung tc
+                  WHERE tc.maThuCung NOT IN ($inClause) AND tc.trangThai = 'Sẵn sàng'
+                  ORDER BY tc.maThuCung DESC
+                  LIMIT $limitExtra
+              ");
+              $stmtExtra->execute();
+              $extraPets = $stmtExtra->fetchAll(PDO::FETCH_ASSOC);
+              $relatedPets = array_merge($relatedPets, $extraPets);
+          }
+        ?>
       <section class="related-products">
-        <h2 class="section-title">Thú cưng tương tự</h2>
+          <h2 class="section-title">Thú cưng tương tự</h2>
 
-        <div class="products-grid">
-          <div class="product-card">
-            <div class="product-image">
-              <img
-                src="../assets/icon/ChiTietThuCung/9.png"
-                alt="Golden Retriever"
-              />
-              <span class="badge">HOT</span>
-            </div>
-            <div class="product-card-info">
-              <span class="product-category">Golden Retriever</span>
-              <h3 class="product-name">Labrador Vàng Chuẩn</h3>
-              <div class="product-price-tag">
-                <span class="price">28.000.000₫</span>
+          <div class="products-grid">
+            <?php foreach ($relatedPets as $rp): 
+                // Xử lý ảnh: Nếu CSDL trống ảnh, dùng ảnh mặc định.
+                $anh = '../assets/images/default-pet.png'; 
+                if (!empty($rp['anhDaiDien'])) {
+                    $anh = $rp['anhDaiDien'];
+                    // Chỉnh lại đường dẫn tương đối nếu cần
+                    if (strpos($anh, '../') !== 0 && strpos($anh, 'http') !== 0) {
+                        $anh = '../' . $anh;
+                    }
+                }
+            ?>
+            <div class="product-card" onclick="window.location.href='ChiTietThuCungCuaHang.php?maThuCung=<?= $rp['maThuCung'] ?>'" style="cursor: pointer; transition: transform 0.2s;">
+              <div class="product-image">
+                <img
+                  src="<?= htmlspecialchars($anh) ?>"
+                  alt="<?= htmlspecialchars($rp['tenGiong']) ?>"
+                  style="width: 100%; height: 100%; object-fit: cover;"
+                />
+                <?php if ($rp['laNoiBat'] == 1): ?>
+                    <span class="badge">HOT</span>
+                <?php endif; ?>
+              </div>
+              <div class="product-card-info">
+                <span class="product-category"><?= htmlspecialchars($rp['loai'] ?? 'Thú cưng') ?></span>
+                <h3 class="product-name" style="display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; height: 42px;">
+                    <?= htmlspecialchars($rp['tenGiong']) ?>
+                </h3>
+                <div class="product-price-tag">
+                  <span class="price"><?= number_format($rp['giaGoc'], 0, ',', '.') ?>₫</span>
+                </div>
               </div>
             </div>
+            <?php endforeach; ?>
           </div>
-
-          <div class="product-card">
-            <div class="product-image">
-              <img
-                src="../assets/icon/ChiTietThuCung/8.png"
-                alt="Chihuahua"
-              />
-            </div>
-            <div class="product-card-info">
-              <span class="product-category">Chihuahua</span>
-              <h3 class="product-name">Chó Poodle Nâu</h3>
-              <div class="product-price-tag">
-                <span class="price">12.000.000₫</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="product-card">
-            <div class="product-image">
-              <img
-                src="../assets/icon/ChiTietThuCung/7.png"
-                alt="Husky"
-              />
-            </div>
-            <div class="product-card-info">
-              <span class="product-category">Husky</span>
-              <h3 class="product-name">Husky Xanh Con Mắt Xanh</h3>
-              <div class="product-price-tag">
-                <span class="price">18.500.000₫</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="product-card">
-            <div class="product-image">
-              <img
-                src="../assets/icon/ChiTietThuCung/6.png"
-                alt="Pomeranian"
-              />
-            </div>
-            <div class="product-card-info">
-              <span class="product-category">Corgi</span>
-              <h3 class="product-name">Shiba Inu Nhật Bản</h3>
-              <div class="product-price-tag">
-                <span class="price">22.000.000₫</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+        </section>
 
       <!-- Reviews Section -->
       <section class="reviews-section">

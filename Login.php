@@ -2,6 +2,17 @@
 session_start();
 require_once 'includes/db_connect.php';
 
+// 1. CHẶN ĐĂNG NHẬP LẠI (Tối ưu UX)
+// Nếu đã có Session (đã đăng nhập), tự động đẩy về trang tương ứng
+if (isset($_SESSION['maNguoiDung'])) {
+    if (in_array($_SESSION['maVaiTro'], [1, 2, 3, 4])) {
+        header("Location: admin2/TongQuanHeThong.php"); // Sửa 'admin2' thành đúng thư mục của em
+    } else {
+        header("Location: index.php");
+    }
+    exit();
+}
+
 $error = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['btn_login'])) {
@@ -11,7 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['btn_login'])) {
     if (empty($email) || empty($password)) {
         $error = "Vui lòng nhập đầy đủ Email và Mật khẩu!";
     } else {
-        $sql = "SELECT * FROM nguoiDung WHERE email = :email LIMIT 1";
+        $sql = "SELECT * FROM nguoidung WHERE email = :email LIMIT 1";
         $stmt = $pdo->prepare($sql);
         $stmt->execute(['email' => $email]);
         $user = $stmt->fetch();
@@ -21,24 +32,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['btn_login'])) {
                 $error = "Tài khoản của bạn đã bị khóa. Vui lòng liên hệ Admin!";
             } else if (password_verify($password, $user['matKhau'])) {
                 
-                // Lưu Session
+                // 2. LƯU SESSION CHUẨN XÁC
                 $_SESSION['maNguoiDung'] = $user['maNguoiDung'];
                 $_SESSION['hoVaTen']     = $user['hoVaTen'];
-                $_SESSION['maVaiTro']    = $user['maVaiTro'];
+                $_SESSION['maVaiTro']    = (int)$user['maVaiTro'];
                 $_SESSION['email']       = $user['email'];
-                $_SESSION['anhDaiDien']  = $user['anhDaiDien'] ?? ''; 
+                $_SESSION['anhDaiDien']  = !empty($user['anhDaiDien']) ? '../assets/images/users/' . $user['anhDaiDien'] : '../assets/icon/Admin/Aside/Admin.png'; 
                 $_SESSION['user_id']     = $user['maNguoiDung']; 
                 
-                // KIỂM TRA CHUYỂN HƯỚNG (REDIRECT)
+                // 3. KIỂM TRA CHUYỂN HƯỚNG THEO NHÓM QUYỀN
                 if (isset($_GET['redirect']) && !empty($_GET['redirect'])) {
-                    // Nếu có tham số redirect -> Bay về trang khách vừa bị văng ra
-                    $redirect_url = $_GET['redirect'];
-                    header("Location: " . $redirect_url);
+                    header("Location: " . $_GET['redirect']);
                 } else {
-                    // Nếu không có redirect -> Điều hướng mặc định theo vai trò
-                    if ($user['maVaiTro'] == 1 || $user['maVaiTro'] == 2) {
-                        header("Location: admin/TongQuanHeThong.php"); 
+                    // Nhóm nội bộ (1, 2, 3, 4) -> Vào trang Quản trị
+                    if (in_array($_SESSION['maVaiTro'], [1, 2, 3, 4])) {
+                        header("Location: admin2/TongQuanHeThong.php"); // Nhớ chỉnh lại tên thư mục chứa file Dashboard
                     } else {
+                        // Nhóm 5 (Khách hàng) -> Ra trang chủ mua sắm
                         header("Location: index.php");
                     }
                 }
@@ -67,7 +77,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['btn_login'])) {
     <!-- Header -->
     <header>
       <div class="header-content">
-        <a href="../Test.html">
+        <a href="index.php">
           <div class="logo-container">
             <!-- Paw Icon for Logo -->
             <img src="assets/icon/Header/Logo.png" alt="" />

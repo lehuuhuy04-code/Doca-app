@@ -17,6 +17,13 @@ body {
   line-height: 1.5;
 }
 
+.app-container {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  background: #f8fafc; /* Đồng bộ nền */
+}
+
 /* Page Container */
 .page-container {
   display: flex;
@@ -164,19 +171,22 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  min-width: 0; /* Rất quan trọng: Khóa không cho khung bị phình to */
 }
 
 /* Top Navigation */
 .top-nav {
   background: white;
   box-shadow: 0px 4px 10px 0px rgba(0, 0, 0, 0.05);
-  padding: 16px;
+  padding: 16px 32px; /* Tăng padding 2 bên cho đẹp */
   display: flex;
   align-items: center;
   justify-content: space-between;
   position: sticky;
   top: 0;
   z-index: 50;
+  width: 100%;
+  margin: 0; /* Trị triệt để bệnh Margin Collapse */
 }
 
 .top-menu {
@@ -384,12 +394,21 @@ body {
   transform: rotate(90deg);
 }
 
+.dashboard-content {
+  flex: 1;
+  overflow-y: auto;
+  background: #f8fafc;
+  width: 100%;
+}
+
 /* Content Area */
 .content-area {
   display: flex;
   gap: 32px;
   padding: 32px;
-  flex: 1;
+  width: 100%;
+  max-width: 1300px; /* Đủ rộng để ôm Cột Sidebar và Grid Thú cưng */
+  margin: 0 auto;    /* Đẩy toàn bộ khối vào chính giữa, cách đều 2 bên y chang trang mẫu */
 }
 
 /* Filter Sidebar */
@@ -769,6 +788,10 @@ body {
 
 .status-badge.orange {
   background-color: #fa8100;
+}
+
+.status-badge.red {
+  background-color: #ef4444; 
 }
 
 .favorite-btn {

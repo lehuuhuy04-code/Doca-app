@@ -64,6 +64,7 @@ body {
   color: #0f172a;
   background-color: #ffffff;
   line-height: 1.5;
+  margin-top: 40px;
 }
 
 body > .container:first-of-type {

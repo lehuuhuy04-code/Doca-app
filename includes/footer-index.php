@@ -46,29 +46,29 @@
     <div class="footer__links-group">
         <h3 class="footer__links-title">Về chúng tôi</h3>
         <nav class="footer__links">
-        <a href="GioiThieu.html" class="footer__link"
+        <a href="pages/GioiThieu.php" class="footer__link"
             >Giới thiệu cửa hàng</a
         >
-        <a href="DoiNguBacSi.html" class="footer__link"
+        <a href="pages/DoiNguBacSi.php" class="footer__link"
             >Đội ngũ bác sĩ</a
         >
-        <a href="TuyenDung.html" class="footer__link">Tuyển dụng</a>
-        <a href="Blog.html" class="footer__link">Tin tức & Blog</a>
+        <a href="pages/TuyenDung.php" class="footer__link">Tuyển dụng</a>
+        <a href="pages/Blog.php" class="footer__link">Tin tức & Blog</a>
         </nav>
     </div>
     <div class="footer__links-group">
         <h3 class="footer__links-title">Chính sách</h3>
         <nav class="footer__links">
-        <a href="ChinhSachBaoHanh.html" class="footer__link"
+        <a href="pages/ChinhSachBaoHanh.php" class="footer__link"
             >Chính sách bảo hành</a
         >
-        <a href="ChinhSachVanChuyen.css" class="footer__link"
+        <a href="pages/ChinhSachVanChuyen.php" class="footer__link"
             >Chính sách vận chuyển</a
         >
-        <a href="ChinhSachDoiTra.html" class="footer__link"
+        <a href="pages/ChinhSachDoiTra.php" class="footer__link"
             >Đổi trả & Hoàn tiền</a
         >
-        <a href="ChinhSachBaoMat.html" class="footer__link"
+        <a href="pages/ChinhSachBaoMat.php" class="footer__link"
             >Bảo mật thông tin</a
         >
         </nav>

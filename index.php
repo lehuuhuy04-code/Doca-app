@@ -27,11 +27,11 @@
               </p>
               <div class="hero__buttons">
                 <a
-                  href="CuaHangThuCung.html"
+                  href="pages/CuaHangThuCung.php"
                   class="hero__btn hero__btn--primary"
                   >Mua ngay</a
                 >
-                <a href="DichVu.html" class="hero__btn hero__btn--secondary"
+                <a href="pages/DichVu.php" class="hero__btn hero__btn--secondary"
                   >Xem dịch vụ</a
                 >
               </div>
@@ -50,54 +50,24 @@
               </h2>
             </div>
             <div class="categories-grid">
-              <a href="/thu-cung" class="category-card">
-                <img
-                  class="category-card__icon"
-                  src="assets/icon/TrangChu/Icon (2).svg"
-                  alt=""
-                  width="56"
-                  height="72"
-                />
+              <a href="pages/CuaHangThuCung.php" class="category-card">
+                <img class="category-card__icon" src="assets/icon/TrangChu/Icon (2).svg" alt="" width="56" height="72" />
                 <span class="category-card__name">Thú cưng</span>
               </a>
-              <a href="/phu-kien" class="category-card">
-                <img
-                  class="category-card__icon"
-                  src="assets/icon/TrangChu/Icon-18.svg"
-                  alt=""
-                  width="56"
-                  height="72"
-                />
+              <a href="pages/CuaHangPhuKien.php" class="category-card">
+                <img class="category-card__icon" src="assets/icon/TrangChu/Icon-18.svg" alt="" width="56" height="72" />
                 <span class="category-card__name">Phụ kiện</span>
               </a>
-              <a href="/thuc-an" class="category-card">
-                <img
-                  class="category-card__icon"
-                  src="assets/icon/TrangChu/Icon-16.svg"
-                  alt=""
-                  width="56"
-                  height="72"
-                />
+              <a href="pages/CuaHangPhuKien.php" class="category-card">
+                <img class="category-card__icon" src="assets/icon/TrangChu/Icon-16.svg" alt="" width="56" height="72" />
                 <span class="category-card__name">Thức ăn</span>
               </a>
-              <a href="/y-te" class="category-card">
-                <img
-                  class="category-card__icon"
-                  src="assets/icon/TrangChu/Icon-15.svg"
-                  alt=""
-                  width="56"
-                  height="72"
-                />
+              <a href="pages/DichVu.php" class="category-card">
+                <img class="category-card__icon" src="assets/icon/TrangChu/Icon-15.svg" alt="" width="56" height="72" />
                 <span class="category-card__name">Y tế</span>
               </a>
-              <a href="/dat-lich" class="category-card">
-                <img
-                  class="category-card__icon"
-                  src="assets/icon/TrangChu/Icon-11.svg"
-                  alt=""
-                  width="56"
-                  height="72"
-                />
+              <a href="pages/LichChamSoc.php" class="category-card">
+                <img class="category-card__icon" src="assets/icon/TrangChu/Icon-11.svg" alt="" width="56" height="72" />
                 <span class="category-card__name">Đặt lịch</span>
               </a>
             </div>
@@ -175,7 +145,7 @@
                   Những bé cưng thuần chủng đang chờ về nhà mới
                 </p>
               </div>
-              <a href="/thu-cung" class="featured-header__link">Xem tất cả →</a>
+              <a href="pages/CuaHangThuCung.php" class="featured-header__link">Xem tất cả →</a>
             </div>
 
             
@@ -241,7 +211,7 @@
             </div>
             <p class="featured-header__sub">Những bé cưng thuần chủng đang chờ về nhà mới</p>
         </div>
-        <a href="/thu-cung" class="featured-header__link">Xem tất cả →</a>
+        <a href="pages/CuaHangThuCung.php" class="featured-header__link">Xem tất cả →</a>
     </div>
     <div class="pets-grid">
         <?php foreach ($thuCungYeuThich as $pet): ?>
@@ -278,7 +248,7 @@
             </div>
             <p class="featured-header__sub">Những bé cưng thuần chủng đang chờ về nhà mới</p>
         </div>
-        <a href="/thu-cung" class="featured-header__link">Xem tất cả →</a>
+        <a href="pages/CuaHangThuCung.php" class="featured-header__link">Xem tất cả →</a>
     </div>
     <div class="pets-grid">
         <?php foreach ($thuCungBanChay as $pet): ?>
@@ -315,7 +285,7 @@
             </div>
             <p class="featured-header__sub">Sản phẩm chất lượng nhất dành cho thú cưng của bạn</p>
         </div>
-        <a href="/phu-kien" class="featured-header__link">Xem tất cả →</a>
+        <a href="pages/CuaHangPhuKien.php" class="featured-header__link">Xem tất cả →</a>
     </div>
     <div class="pets-grid">
         <?php foreach ($danhSachSanPham as $sp): ?>
@@ -476,9 +446,8 @@
       <p class="service-card__desc">
         <?= htmlspecialchars($dv['moTa']) ?>
       </p>
-      <a href="/dat-lich?id=<?= $dv['maDichVu'] ?>" class="service-card__btn">Đặt lịch ngay →</a>
-    </article>
-  <?php endforeach; ?>
+      <a href="pages/DatLichChamsoc.php?service_id=<?= $dv['maDichVu'] ?>" class="service-card__btn">Đặt lịch ngay →</a>
+    </article><?php endforeach; ?>
 </div>
           <!-- Services -->
           <!-- <section
@@ -707,5 +676,17 @@
         <?php include 'includes/footer-index.php'; ?>
       </div>
     </div>
+    <script>
+  function checkAuthAndRedirect(url) {
+      <?php if (isset($_SESSION['maNguoiDung'])): ?>
+          // Nếu đã đăng nhập -> Chuyển hướng bình thường
+          window.location.href = url;
+      <?php else: ?>
+          // Nếu chưa đăng nhập -> Cảnh báo và đá về trang Login
+          alert('Vui lòng đăng nhập để sử dụng tính năng này!');
+          window.location.href = 'Login.php';
+      <?php endif; ?>
+  }
+</script>
   </body>
 </html>

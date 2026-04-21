@@ -206,15 +206,7 @@ $popularPosts = $stmtPop->fetchAll(PDO::FETCH_ASSOC);
               </div>
             </div>
 
-            <div class="help-card">
-              <div class="help-icon">
-                <svg width="36" height="37" viewBox="0 0 36 37" fill="none"><path d="M6 7C5.175 7 4.46875 7.29375 3.88125 7.88125C3.29375 8.46875 3 9.175 3 10V28C3 28.825 3.29375 29.5313 3.88125 30.1188C4.46875 30.7063 5.175 31 6 31H12V34C12 34.825 12.2937 35.5313 12.8812 36.1188C13.4687 36.7063 14.175 37 15 37H21C21.825 37 22.5313 36.7063 23.1188 36.1188C23.7063 35.5313 24 34.825 24 34V31H30C30.825 31 31.5313 30.7063 32.1188 30.1188C32.7063 29.5313 33 28.825 33 28V10C33 9.175 32.7063 8.46875 32.1188 7.88125C31.5313 7.29375 30.825 7 30 7H6ZM6 10H30V28H6V10ZM15 31H21V34H15V31ZM16.5 17.5V13H19.5V17.5H24V20.5H19.5V25H16.5V20.5H12V17.5H16.5Z" fill="#FF9800"/></svg>
-              </div>
-              <h4 class="help-title">Cần tư vấn thêm?</h4>
-              <p class="help-text">Kết nối với đội ngũ chăm sóc thú cưng tận tâm của chúng tôi.</p>
-              
-              <button type="button" class="btn-help" onclick="window.location.href='TuVan.php'">Chat với bác sĩ</button>
-            </div>
+            
             
           </aside>
         </div>

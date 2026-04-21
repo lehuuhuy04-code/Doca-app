@@ -1,214 +1,176 @@
 <?php
 require_once 'connect.php';
 
-// 1. LẤY THÔNG TIN TÀI KHOẢN CŨ TỪ DATABASE DỰA VÀO ID TRÊN URL
-$maNguoiDung = isset($_GET['id']) ? $_GET['id'] : '';
-$user_data = null;
+$message = "";
+$status = "";
 
-if ($maNguoiDung != '') {
-    $sql_get = "SELECT * FROM nguoidung WHERE maNguoiDungCode = '$maNguoiDung'";
-    $result_get = $conn->query($sql_get);
-    if ($result_get && $result_get->num_rows > 0) {
-        $user_data = $result_get->fetch_assoc();
-    } else {
-        echo "<script>alert('Không tìm thấy người dùng!'); window.location.href = 'QuanLiNguoiDung&TaiKhoan.php';</script>";
-        exit;
-    }
-} else {
-    echo "<script>alert('Mã người dùng không hợp lệ!'); window.location.href = 'QuanLiNguoiDung&TaiKhoan.php';</script>";
+// 1. LẤY THÔNG TIN TÀI KHOẢN HIỆN TẠI TỪ URL
+if (!isset($_GET['id'])) {
+    echo "<script>alert('Không có mã tài khoản!'); window.location.href='QuanLyNguoiDung&TaiKhoan.php';</script>";
     exit;
 }
 
-// 2. XỬ LÝ KHI BẤM NÚT CẬP NHẬT (FORM SUBMIT)
+$idCode = $conn->real_escape_string($_GET['id']);
+$sql_get = "SELECT * FROM nguoidung WHERE maNguoiDungCode = '$idCode'";
+$result_get = $conn->query($sql_get);
+
+if ($result_get && $result_get->num_rows > 0) {
+    $user = $result_get->fetch_assoc();
+} else {
+    echo "<script>alert('Không tìm thấy tài khoản này!'); window.location.href='QuanLyNguoiDung&TaiKhoan.php';</script>";
+    exit;
+}
+
+// 2. XỬ LÝ LƯU DỮ LIỆU KHI BẤM NÚT "LƯU THAY ĐỔI"
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $hoVaTen = $_POST['hoVaTen'];
-    $email = $_POST['email'];
-    $soDienThoai = $_POST['soDienThoai'];
-    $maVaiTro = $_POST['maVaiTro'];
-    $trangThaiHoatDong = isset($_POST['trangThaiHoatDong']) ? 1 : 0;
+    $hoVaTen = $conn->real_escape_string($_POST['hoVaTen'] ?? '');
+    $email = $conn->real_escape_string($_POST['email'] ?? '');
+    $soDienThoai = $conn->real_escape_string($_POST['soDienThoai'] ?? '');
+    $maVaiTro = (int)($_POST['maVaiTro'] ?? 3);
     
-    // Xử lý mật khẩu: Nếu nhập pass mới thì đổi, không nhập thì giữ pass cũ
-    $matKhau = !empty($_POST['matKhau']) ? $_POST['matKhau'] : $user_data['matKhau']; 
+    // Xử lý nút gạt trạng thái
+    $trangThaiHoatDong = isset($_POST['trangThaiHoatDong']) ? 1 : 0;
+    $trangThai = $trangThaiHoatDong ? 'Hoạt động' : 'Đã khóa';
 
-    // --- XỬ LÝ TẢI ẢNH (Giữ ảnh cũ nếu không up ảnh mới) ---
-    $tenFileAnh = $user_data['anhDaiDien']; // Mặc định giữ tên ảnh cũ
-    if (isset($_FILES['anhDaiDien']) && $_FILES['anhDaiDien']['error'] == 0) {
-        $thuMucLuu = "assets/images/users/"; 
+    // Cập nhật CSDL
+    $sql_update = "UPDATE nguoidung SET 
+                   hoVaTen = '$hoVaTen', 
+                   email = '$email', 
+                   soDienThoai = '$soDienThoai', 
+                   maVaiTro = $maVaiTro, 
+                   trangThaiHoatDong = $trangThaiHoatDong, 
+                   trangThai = '$trangThai'
+                   WHERE maNguoiDungCode = '$idCode'";
+
+    if ($conn->query($sql_update) === TRUE) {
+        $message = "Cập nhật thông tin tài khoản thành công!";
+        $status = "success";
         
-        if (!file_exists($thuMucLuu)) {
-            mkdir($thuMucLuu, 0777, true);
-        }
-
-        $duoiFile = pathinfo($_FILES['anhDaiDien']['name'], PATHINFO_EXTENSION);
-        $tenFileAnh = $maNguoiDung . "_" . time() . "." . $duoiFile; // Thêm time() để tránh trùng tên khi sửa
-        
-        if (!move_uploaded_file($_FILES['anhDaiDien']['tmp_name'], $thuMucLuu . $tenFileAnh)) {
-            echo "<script>alert('Lỗi: Không thể lưu file ảnh mới!');</script>";
-        }
-    }
-    // ---------------------
-
-    // Kiểm tra email trùng (loại trừ email của chính user này)
-    $check_email = $conn->query("SELECT email FROM nguoidung WHERE email = '$email' AND maNguoiDungCode != '$maNguoiDung'");
-    if($check_email->num_rows > 0) {
-        echo "<script>alert('Lỗi: Email này đã được sử dụng bởi người khác!');</script>";
+        // Tải lại dữ liệu mới để hiển thị lên form
+        $user['hoVaTen'] = $hoVaTen;
+        $user['email'] = $email;
+        $user['soDienThoai'] = $soDienThoai;
+        $user['maVaiTro'] = $maVaiTro;
+        $user['trangThaiHoatDong'] = $trangThaiHoatDong;
     } else {
-        // Lệnh UPDATE vào CSDL
-        $sql_update = "UPDATE nguoidung SET 
-                        maVaiTro = '$maVaiTro', 
-                        hoVaTen = '$hoVaTen', 
-                        anhDaiDien = '$tenFileAnh', 
-                        email = '$email', 
-                        soDienThoai = '$soDienThoai', 
-                        matKhau = '$matKhau', 
-                        trangThaiHoatDong = '$trangThaiHoatDong'
-                       WHERE maNguoiDungCode = '$maNguoiDung'";
-        
-        if ($conn->query($sql_update) === TRUE) {
-            echo "<script>alert('Cập nhật thành công!'); window.location.href = 'QuanLiNguoiDung&TaiKhoan.php';</script>";
-        } else {
-            echo "Lỗi SQL: " . $conn->error;
-        }
+        $message = "Lỗi khi cập nhật: " . $conn->error;
+        $status = "error";
     }
 }
 ?>
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="vi">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Chỉnh sửa tài khoản - DoCa</title>
-    <link rel="stylesheet" href="ThemNhanVien.css" />
+<head>
+    <meta charset="UTF-8">
+    <title>Cập nhật Tài Khoản - DoCa Admin</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <script>
-function previewImage(input) {
-    if (input.files && input.files[0]) {
-        var reader = new FileReader();
-        reader.onload = function(e) {
-            let avatarImg = document.querySelector('.avatar-placeholder img');
-            if (avatarImg) {
-                avatarImg.src = e.target.result;
-            } else {
-                avatarImg = document.createElement('img');
-                avatarImg.src = e.target.result;
-                avatarImg.style.width = '100%';
-                avatarImg.style.height = '100%';
-                avatarImg.style.borderRadius = '50%';
-                avatarImg.style.objectFit = 'cover';
-                document.querySelector('.avatar-placeholder').appendChild(avatarImg);
-            }
-        }
-        reader.readAsDataURL(input.files[0]);
-    }
-}
-</script>
-  <body>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="QuanLyNguoiDung&TaiKhoan.css" />
+    <link rel="stylesheet" href="ThemNhanVien.css">
+    <style>
+        body, input, select, textarea, button { font-family: 'Inter', sans-serif !important; }
+        .form-container { max-width: 950px; margin: 30px auto; background: white; padding: 40px; border-radius: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; }
+        
+        /* CSS riêng cho nút Toggle (Gạt bật tắt) */
+        .toggle-group { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: #f8fafc; border-radius: 8px; border: 1px solid #e2e8f0; }
+        .toggle-label { font-weight: 600; color: #334155; font-size: 14px; }
+        .toggle-switch { position: relative; display: inline-block; width: 44px; height: 24px; }
+        .toggle-switch input { opacity: 0; width: 0; height: 0; }
+        .toggle-slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #cbd5e1; transition: .3s; border-radius: 24px; }
+        .toggle-slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: .3s; border-radius: 50%; }
+        input:checked + .toggle-slider { background-color: #10b981; }
+        input:checked + .toggle-slider:before { transform: translateX(20px); }
+    </style>
+</head>
+<body>
     <div class="app-container">
-      <aside class="sidebar">
-          </aside>
-
-      <main class="main-content">
-        <header class="header">
-           </header>
-
-        <div class="content-wrapper">
-            <div class="page-header">
-              <h1 class="main-heading">Chỉnh sửa tài khoản: <?php echo htmlspecialchars($user_data['maNguoiDungCode']); ?></h1>
-              <p class="main-description">Cập nhật thông tin cá nhân và quyền truy cập hệ thống.</p>
-            </div>
-
-            <form action="SuaTaiKhoan.php?id=<?php echo $maNguoiDung; ?>" method="POST" enctype="multipart/form-data" class="form-container">
-              
-              <div class="form-section">
-                <div class="section-header">
-                  <h3 class="section-title">Thông tin cơ bản</h3>
-                </div>
-
-                <div class="avatar-upload">
-                  <div class="avatar-preview">
-                    <div class="avatar-placeholder">
-                      <?php 
-                        $img_src = !empty($user_data['anhDaiDien']) ? "assets/images/users/" . $user_data['anhDaiDien'] : "";
-                      ?>
-                      <img src="<?php echo $img_src; ?>" alt="" style="width:100%; height:100%; border-radius:50%; object-fit:cover; <?php echo empty($img_src) ? 'display:none;' : ''; ?>">
+        <?php include '../includes/sidebar.php'; ?>
+        
+        <main class="main-content" style="background-color: #f1f5f9; min-height: 100vh;">
+            <div class="form-container">
+                <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 8px;">
+                    <div style="width: 48px; height: 48px; background: #e0f2fe; border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ff9800" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
                     </div>
-                    <button type="button" class="avatar-edit-btn" onclick="document.getElementById('anhDaiDien').click()">
-                      <svg viewBox="0 0 14.02 16" fill="none">
-                        <path d="M7.01 4.94444C7.70444 4.94444 8.29472 5.1875 8.78083 5.67361C9.26694 6.15972 9.51 6.75 9.51 7.44444C9.51 8.13889 9.26694 8.72917 8.78083 9.21528C8.29472 9.70139 7.70444 9.94444 7.01 9.94444C6.31556 9.94444 5.72528 9.70139 5.23917 9.21528C4.75306 8.72917 4.51 8.13889 4.51 7.44444C4.51 6.75 4.75306 6.15972 5.23917 5.67361C5.72528 5.1875 6.31556 4.94444 7.01 4.94444ZM7.01 6.05556C6.62111 6.05556 6.29241 6.18981 6.02389 6.45833C5.75537 6.72685 5.62111 7.05556 5.62111 7.44444C5.62111 7.83333 5.75537 8.16204 6.02389 8.43056C6.29241 8.69907 6.62111 8.83333 7.01 8.83333C7.39889 8.83333 7.72759 8.69907 7.99611 8.43056C8.26463 8.16204 8.39889 7.83333 8.39889 7.44444C8.39889 7.05556 8.26463 6.72685 7.99611 6.45833C7.72759 6.18981 7.39889 6.05556 7.01 6.05556ZM2.56556 3C2.26 3 1.99843 3.1088 1.78083 3.32639C1.56324 3.54398 1.45444 3.80556 1.45444 4.11111V10.7778C1.45444 11.0833 1.56324 11.3449 1.78083 11.5625C1.99843 11.7801 2.26 11.8889 2.56556 11.8889H4.31556L5.34333 13H8.67667L9.70445 11.8889H11.4544C11.76 11.8889 12.0216 11.7801 12.2392 11.5625C12.4568 11.3449 12.5656 11.0833 12.5656 10.7778V4.11111C12.5656 3.80556 12.4568 3.54398 12.2392 3.32639C12.0216 3.1088 11.76 3 11.4544 3H2.56556ZM2.56556 4.11111H11.4544V10.7778H9.20444L8.19056 11.8889H5.82944L4.81556 10.7778H2.56556V4.11111Z" fill="white"/>
-                      </svg>
-                    </button>
-                  </div>
-                  <div class="avatar-info">
-                    <h4 class="avatar-title">Ảnh đại diện</h4>
-                    <p class="avatar-subtitle">Chấp nhận JPG, PNG. Tối đa 2MB.</p>
-                    <input type="file" name="anhDaiDien" id="anhDaiDien" style="display: none;" accept="image/*" onchange="previewImage(this)">
-                    <button type="button" class="upload-btn" onclick="document.getElementById('anhDaiDien').click()">Đổi ảnh mới</button>
-                  </div>
+                    <h2 style="font-size: 28px; font-weight: 800; color: #0f172a; margin: 0;">Sửa thông tin hồ sơ</h2>
                 </div>
-                <div class="form-grid">
-                  <div class="form-group">
-                    <label class="form-label">Họ và tên <span class="required">*</span></label>
-                    <input type="text" name="hoVaTen" class="form-input" value="<?php echo htmlspecialchars($user_data['hoVaTen']); ?>" required />
-                  </div>
-                  <div class="form-group">
-                    <label class="form-label">Email <span class="required">*</span></label>
-                    <input type="email" name="email" class="form-input" value="<?php echo htmlspecialchars($user_data['email']); ?>" required />
-                  </div>
-                  <div class="form-group">
-                    <label class="form-label">Số điện thoại <span class="required">*</span></label>
-                    <input type="tel" name="soDienThoai" class="form-input" value="<?php echo htmlspecialchars($user_data['soDienThoai']); ?>" required />
-                  </div>
-                  <div class="form-group">
-                    <label class="form-label">Mật khẩu mới</label>
-                    <input type="password" name="matKhau" class="form-input" placeholder="Bỏ trống nếu giữ nguyên mật khẩu cũ" />
-                  </div>
-                </div>
-              </div>
+                <p style="color: #64748b; margin-bottom: 32px; font-size: 15px; margin-left: 60px;">Cập nhật quyền hạn và dữ liệu cá nhân của nhân sự</p>
 
-              <div class="form-section">
-                <div class="form-full">
-                  <label class="form-label">Vai trò chính <span class="required">*</span></label>
-                  <div class="select-wrapper">
-                    <select name="maVaiTro" class="form-select">
-                      <option value="1" <?php echo ($user_data['maVaiTro'] == 1) ? 'selected' : ''; ?>>Quản trị viên (Admin)</option>
-                      <option value="2" <?php echo ($user_data['maVaiTro'] == 2) ? 'selected' : ''; ?>>Nhân viên bán hàng</option>
-                      <option value="4" <?php echo ($user_data['maVaiTro'] == 4) ? 'selected' : ''; ?>>Quản lý kho</option>
-                      <option value="5" <?php echo ($user_data['maVaiTro'] == 5) ? 'selected' : ''; ?>>Chăm sóc khách hàng</option>
-                      <option value="3" <?php echo ($user_data['maVaiTro'] == 3) ? 'selected' : ''; ?>>Khách hàng</option>
-                    </select>
-                  </div>
-                </div>
-              </div>
+                <?php if($message): ?>
+                    <div style="padding:16px 20px; border-radius:10px; margin-bottom:24px; font-weight:600; font-size: 14px;
+                                background: <?= $status == 'success' ? '#dcfce7' : '#fee2e2' ?>; 
+                                color: <?= $status == 'success' ? '#166534' : '#991b1b' ?>; 
+                                border: 1px solid <?= $status == 'success' ? '#bbf7d0' : '#fecaca' ?>;">
+                        <?= $message ?>
+                    </div>
+                <?php endif; ?>
 
-              <div class="form-section">
-                <div class="toggle-group">
-                  <div class="toggle-item">
-                    <span class="toggle-label">Trạng thái hoạt động</span>
-                  </div>
-                  <label class="toggle-switch">
-                    <input type="checkbox" name="trangThaiHoatDong" value="1" <?php echo ($user_data['trangThaiHoatDong'] == 1) ? 'checked' : ''; ?> />
-                    <span class="toggle-slider"></span>
-                  </label>
-                </div>
-              </div>
+                <form method="POST" action="">
+                    <div class="form-grid">
+                        
+                        <div class="form-group">
+                            <label>Mã hệ thống (ID định danh)</label>
+                            <input type="text" class="form-control" value="<?= htmlspecialchars($user['maNguoiDungCode']) ?>" readonly 
+                                   style="background: #f8fafc; font-weight: 800; color: #ff9800; border-color: #e2e8f0; cursor: not-allowed;">
+                            <small style="color: #94a3b8; font-size: 12px; margin-top: 4px; display: block;">Mã này là duy nhất và không thể thay đổi.</small>
+                        </div>
 
-              <div class="form-actions">
-                <a href="QuanLiNguoiDung&TaiKhoan.php"><button type="button" class="btn btn-secondary">Hủy bỏ</button></a>
-                <button type="submit" class="btn btn-primary-solid">
-                  Cập nhật tài khoản
-                </button>
-              </div>
-              
-            </form> 
-          </div>
-        </div>
-      </main>
+                        <div class="form-group">
+                            <label>Họ và Tên đầy đủ</label>
+                            <input type="text" name="hoVaTen" class="form-control" value="<?= htmlspecialchars($user['hoVaTen']) ?>" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Địa chỉ Email</label>
+                            <input type="email" name="email" class="form-control" value="<?= htmlspecialchars($user['email']) ?>" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Số điện thoại liên hệ</label>
+                            <input type="text" name="soDienThoai" class="form-control" value="<?= htmlspecialchars($user['soDienThoai']) ?>">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Vai trò</label>
+                            <select name="maVaiTro" class="form-select" style="font-weight: 600; color: #334155;">
+                                <?php
+                                // Truy vấn bảng Vai trò để đổ vào Dropdown
+                                $roles_query = $conn->query("SELECT * FROM vaitro");
+                                while($r = $roles_query->fetch_assoc()) {
+                                    $selected = ($user['maVaiTro'] == $r['maVaiTro']) ? 'selected' : '';
+                                    echo "<option value='".$r['maVaiTro']."' $selected>".$r['tenVaiTro']."</option>";
+                                }
+                                ?>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label style="opacity: 0;">Trạng thái</label> <div class="toggle-group" style="margin-top: 2px;">
+                                <span class="toggle-label">Cho phép tài khoản hoạt động</span>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" name="trangThaiHoatDong" value="1" <?= ($user['trangThaiHoatDong'] == 1) ? 'checked' : '' ?>>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div style="margin-top: 24px; padding: 16px; background: #fffbeb; border-radius: 8px; border: 1px dashed #fcd34d; display: flex; gap: 12px; align-items: flex-start;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2" style="width: 24px; height: 24px; flex-shrink: 0;"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                        <p style="margin: 0; color: #92400e; font-size: 13px; line-height: 1.5;">
+                            <strong>Lưu ý:</strong> Việc đổi chức vụ (Vai trò) sẽ lập tức thay đổi quyền truy cập của nhân viên này trên hệ thống. Nếu tắt công tắc hoạt động, nhân viên sẽ bị văng ra khỏi hệ thống và không thể đăng nhập lại.
+                        </p>
+                    </div>
+
+                    <div class="form-actions" style="margin-top: 32px; padding-top: 24px; border-top: 1px solid #e2e8f0; display: flex; justify-content: flex-end; gap: 12px;">
+                        <button type="button" class="btn btn-secondary" onclick="window.location.href='QuanLyNguoiDung&TaiKhoan.php'" style="padding: 12px 24px; background: white; border: 1px solid #cbd5e1; border-radius: 8px; font-weight: 700; color: #475569; cursor: pointer;">Hủy bỏ & Quay lại</button>
+                        <button type="submit" class="btn btn-primary" style="padding: 12px 24px; background: #ff9800; border: none; border-radius: 8px; font-weight: 700; color: white; cursor: pointer; box-shadow: 0 4px 6px -1px rgba(14, 165, 233, 0.3);">Lưu Cập Nhật</button>
+                    </div>
+                </form>
+            </div>
+        </main>
     </div>
-  </body>
+</body>
 </html>

@@ -46,15 +46,17 @@ $storePages = ['cuahangthucung.php', 'cuahangphukien.php'];
             aria-label="Tìm kiếm"
         />
         </div>
-        <button type="button" class="navbar__cart" aria-label="Giỏ hàng">
-        <img
+
+        <div class="icon-button" onclick="checkAuthAndRedirect('GioHangCuaBan.php')" style="cursor: pointer;">
+  <img
            src="../assets/icon/Header/Basket.svg"
             alt="Giỏ hàng"
             width="24"
             height="24"
             aria-hidden="true"
         />
-        </button>
+</div>
+        
         <a href="../Login.php"
         ><button type="button" class="navbar__btn-login">
             Đăng nhập

@@ -11,6 +11,8 @@ body {
   color: #1e1b18;
   line-height: 1.5;
   overflow-x: hidden;
+  margin: 0;
+  padding: 0;
 }
 
 /* App Container */

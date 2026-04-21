@@ -12,6 +12,12 @@ body {
   color: #1d160c;
 }
 
+.app-container {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+}
+
 /* Sidebar */
 .sidebar {
   width: 288px;
@@ -148,11 +154,31 @@ body {
 
 /* Main Content */
 .main-content {
-  margin-left: 288px;
-  width: calc(100% - 288px);
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
+    margin-left: 288px; /* Độ rộng của Sidebar */
+    width: calc(100% - 288px);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+}
+.left-column, .right-column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%; /* Ép nó nằm gọn trong ô Grid */
+}
+
+@media (max-width: 1100px) {
+    .content-grid {
+        grid-template-columns: 1fr !important; /* Biến thành 1 cột duy nhất */
+    }
+}
+
+@media (max-width: 768px) {
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+    }
 }
 
 /* Top Navigation */
